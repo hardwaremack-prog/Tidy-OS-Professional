@@ -1,5 +1,5 @@
 # what the apps need, so every one installs without the internet
-chromium rpi-chromium-mods xfsprogs pciutils libnotify-bin
+chromium chromium-sandbox rpi-chromium-mods xfsprogs pciutils libnotify-bin
 python3-tk python3-psutil python3-qrcode iw rfkill curl rpi-keyboard-config
 python3-pil python3-pil.imagetk grim wl-clipboard xclip scrot x11-utils tesseract-ocr ffmpeg wf-recorder xdg-user-dirs xdg-utils
 i2c-tools python3-smbus2 python3-gpiozero python3-lgpio python3-evdev python3-pyte playerctl mpg123 mpv python3-mutagen python3-numpy pulseaudio-utils fluidsynth fluid-soundfont-gm

@@ -13,7 +13,6 @@ shot() {  # shot USER NAME SECONDS [COMMAND]: a screen with no monitor, drawn in
   [ "${5:-}" = keep ] || { pkill -u $1 labwc; sleep 2; pkill -u $1 -f 'labwc|pcmanfm|wf-panel|chromium'; sleep 1; }; echo "## $2"; tail -5 /opt/test/$2.log
 }
 # Chromium's own sandbox can't start inside a container, and there's no graphics chip here
-su -s /bin/bash $W -c 'timeout 8 chromium --headless --dump-dom about:blank' 2>&1 | head -4 | cut -c1-200
 mkdir -p /etc/chromium.d; echo 'export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --no-sandbox --disable-gpu"' > /etc/chromium.d/zz-test
 shot $W setup-welcome 60 true keep
 tail -5 /tmp/tidy-setup-browser.log | cut -c1-200

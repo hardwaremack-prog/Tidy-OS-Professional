@@ -1,0 +1,19 @@
+name: Boot the last image
+on: {workflow_dispatch: {}, push: {branches: [boot]}}
+permissions: {contents: write, actions: read}
+concurrency: {group: boot, cancel-in-progress: true}
+jobs:
+  boot:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y qemu-system-arm qemu-utils socat imagemagick >/dev/null
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          id=$(gh run list -w build.yml -s success -L 1 --json databaseId -q '.[0].databaseId'); gh run download $id -n image -D out; mkdir -p work; xz -dT0 -c out/*.img.xz > work/tidy.img; rm -r out
+      - run: bash tests/boot_test.sh 2>&1 | tee boot.log
+      - if: always()
+        run: |
+          git config user.name tidy-build; git config user.email tidy-build@users.noreply.github.com
+          mkdir -p /tmp/n; cp -r boot.log shots /tmp/n/ || true; git checkout -q --orphan boot-notes; git rm -rfq --cached .; mkdir -p notes; cp -r /tmp/n/. notes/; git add -f notes; git commit -qm "boot notes"; git push -qf origin boot-notes
