@@ -12,7 +12,11 @@ shot() {  # shot USER NAME SECONDS [COMMAND]: a screen with no monitor, drawn in
   sleep "$3"; runuser -u $1 -- env $e WAYLAND_DISPLAY=wayland-0 grim /tmp/$2.png; cp /tmp/$2.png /opt/test/
   [ "${5:-}" = keep ] || { pkill -u $1 labwc; sleep 2; pkill -u $1 -f 'labwc|pcmanfm|wf-panel|chromium'; sleep 1; }; echo "## $2"; tail -5 /opt/test/$2.log
 }
+# Chromium's own sandbox can't start inside a container, and there's no graphics chip here
+su -s /bin/bash $W -c 'timeout 8 chromium --headless --dump-dom about:blank' 2>&1 | head -4 | cut -c1-200
+mkdir -p /etc/chromium.d; echo 'export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --no-sandbox --disable-gpu"' > /etc/chromium.d/zz-test
 shot $W setup-welcome 60 true keep
+tail -5 /tmp/tidy-setup-browser.log | cut -c1-200
 ps aux | grep -E "setupd|chromium" | grep -v grep | cut -c1-150 | head -5; tail -5 /tmp/tidy-setup.log
 pkill -f setupd.py; pkill -u $W labwc; sleep 3; rm -rf /run/tidy-setup
 RPI_PORTAL_DT=/opt/dt python3 /usr/lib/tidyos/setupd.py >/opt/test/setupd.log 2>&1 &
