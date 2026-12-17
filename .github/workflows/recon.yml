@@ -11,4 +11,4 @@ jobs:
         if: always()
         run: |
           git config user.name tidy-build; git config user.email tidy-build@users.noreply.github.com
-          git checkout --orphan ci-notes; git rm -rfq --cached . ; git add -f recon.txt; git commit -qm "recon"; git push -f origin ci-notes
+          git checkout --orphan ci-notes; git rm -rfq --cached . ; git add -f recon.txt theme.tgz; git commit -qm "recon"; git push -f origin ci-notes
