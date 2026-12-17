@@ -47,6 +47,7 @@ static inline bool xPortInIsrContext(void) { return false; }
 typedef enum { eRunning, eReady, eBlocked, eSuspended, eDeleted, eInvalid } eTaskState;
 typedef struct { TaskHandle_t xHandle; const char * pcTaskName; UBaseType_t xTaskNumber; eTaskState eCurrentState; UBaseType_t uxCurrentPriority, uxBasePriority; uint32_t ulRunTimeCounter; StackType_t * pxStackBase; uint32_t usStackHighWaterMark; BaseType_t xCoreID; } TaskStatus_t;
 UBaseType_t uxTaskGetSystemState(TaskStatus_t *, UBaseType_t, uint32_t *);
+typedef struct { void * pxTCB; void * pxTopOfStack, * pxEndOfStack; } TaskSnapshot_t; UBaseType_t uxTaskGetSnapshotAll(TaskSnapshot_t *, UBaseType_t, UBaseType_t *); static inline eTaskState eTaskGetState(TaskHandle_t t) { (void)t; return eBlocked; }
 // queues and semaphores
 typedef struct ShimQueue * QueueHandle_t; typedef QueueHandle_t SemaphoreHandle_t;
 QueueHandle_t xQueueCreate(UBaseType_t, UBaseType_t);

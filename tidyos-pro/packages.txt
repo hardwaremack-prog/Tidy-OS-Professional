@@ -1,0 +1,1 @@
+g++ rsync libmbedtls-dev libssl-dev libsqlite3-dev libjpeg62-turbo-dev zlib1g-dev

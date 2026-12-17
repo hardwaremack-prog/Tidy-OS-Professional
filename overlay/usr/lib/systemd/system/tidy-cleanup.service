@@ -1,0 +1,11 @@
+[Unit]
+Description=Tidy up after Tidy Setup
+ConditionPathExists=/etc/tidyos/setup-done
+Before=display-manager.service getty.target userconfig.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/tidyos/cleanup.sh
+
+[Install]
+WantedBy=multi-user.target

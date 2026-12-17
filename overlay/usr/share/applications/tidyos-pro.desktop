@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=TidyOS Pro
+Comment=The TidyOS Pro desktop and its apps, running on this Pi
+Exec=/usr/lib/tidyos/tidyos-pro-open.sh
+Icon=tidyos
+Terminal=false
+Categories=X-Tidy;Utility;

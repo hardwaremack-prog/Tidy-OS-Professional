@@ -68,6 +68,7 @@ UBaseType_t uxTaskGetSystemState(TaskStatus_t * a, UBaseType_t n, uint32_t * tot
   if (total) *total = (uint32_t)esp_timer_get_time();
   return k;
 }
+UBaseType_t uxTaskGetSnapshotAll(TaskSnapshot_t * a, UBaseType_t n, UBaseType_t * z) { UL l(s_tm); UBaseType_t k = 0; for (ShimTask * t : s_tasks) if (k < n) { a[k] = {}; a[k++].pxTCB = t; } if (z) *z = 0; return k; }
 BaseType_t xTaskNotify(TaskHandle_t t, uint32_t v, eNotifyAction a) { { UL l(t->m); if (a == eSetBits) t->note |= v; else if (a == eIncrement) ++t->note; else t->note = v; } t->cv.notify_all(); return pdPASS; }
 BaseType_t xTaskNotifyGive(TaskHandle_t t) { return xTaskNotify(t, 0, eIncrement); }
 void vTaskNotifyGiveFromISR(TaskHandle_t t, BaseType_t *) { xTaskNotifyGive(t); }

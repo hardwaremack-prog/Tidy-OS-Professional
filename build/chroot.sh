@@ -15,13 +15,24 @@ systemctl --global disable fluidsynth.service >/dev/null 2>&1 || true
 
 step "Python parts"
 python3 -m pip download -q -d $S/wheels pip setuptools wheel "meshtastic>=2.3" "pyserial>=3.5" "flask>=2.2" "customtkinter>=5.2" "netmiko>=4.3" pytesseract sounddevice "pyrtlsdr==0.2.93"
-printf '[global]\nfind-links = %s/wheels\n' $S >> /etc/pip.conf
+python3 -m pip config --global set global.find-links $S/wheels >/dev/null; cat /etc/pip.conf; python3 -m pip config list >/dev/null
 ls $S/wheels | wc -l
 
 step "The Shelf's parts"
 mkdir -p /tmp/shelf && tar xzf $S/bundle/the-shelf.tar.gz -C /tmp/shelf --strip-components=1
 ( cd /tmp/shelf && n=install; [ -f package-lock.json ] && n=ci; npm $n --omit=dev --no-audit --no-fund --cache $S/npm-cache 2>&1 | tail -3 )
 rm -rf /tmp/shelf; du -sh $S/npm-cache
+
+step "TidyOS Pro"
+dpkg-query -W -f='${Package}\n' | sort > /tmp/before
+apt-get install -y --no-install-recommends $(cat /tmp/build/tidyos-pro/packages.txt) 2>&1 | tail -1
+BUILD=/tmp/build/pro ALL=1 bash /tmp/build/tidyos-pro/build.sh /tmp/build/Tidy-Pro-Plus /usr/lib/tidyos/tidyos-pro; strip /usr/lib/tidyos/tidyos-pro; rm -rf /tmp/build/pro
+ldd /usr/lib/tidyos/tidyos-pro | awk '/=> \//{print $3}' | while read -r f; do dpkg -S "$(readlink -f "$f")" 2>/dev/null || dpkg -S "${f#/lib}" ; done | cut -d: -f1 | sort -u > /tmp/need; tr '\n' ' ' < /tmp/need; echo
+apt-mark manual $(cat /tmp/need) >/dev/null
+dpkg-query -W -f='${Package}\n' | sort | comm -13 /tmp/before - | grep -vxFf /tmp/need > /tmp/extra || true
+[ -s /tmp/extra ] && apt-get purge -y $(cat /tmp/extra) 2>&1 | tail -1
+if ldd /usr/lib/tidyos/tidyos-pro | grep "not found"; then echo "!! TidyOS Pro lost a library"; exit 1; fi
+rm -f /tmp/before /tmp/need /tmp/extra; ls -l /usr/lib/tidyos/tidyos-pro
 
 step "Name"
 dpkg-divert --local --rename --add /usr/lib/os-release >/dev/null

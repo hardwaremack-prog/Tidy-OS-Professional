@@ -136,6 +136,16 @@ def check_person(s):
     if s.get("layout") not in [x[0] for x in layouts()]: raise RuntimeError("Pick a keyboard.")
 
 
+def login(u, auto):
+    """Who the Pi logs in as from now on (it was the temporary setup user)."""
+    p = Path("/etc/lightdm/lightdm.conf")
+    if p.exists(): p.write_text(re.sub(r"(?m)^#?autologin-user=.*$", f"autologin-user={u}" if auto else "#autologin-user=", p.read_text()))
+    p = Path("/etc/systemd/system/getty@tty1.service.d/autologin.conf")
+    if p.exists():
+        if auto: p.write_text(re.sub(r"--autologin \S+", f"--autologin {u}", p.read_text()))
+        else: p.unlink()
+
+
 def install(job, plan):
     s = plan.pop("setup", None) or {}
     check_person(s)
@@ -180,13 +190,14 @@ def install(job, plan):
         pf, prog = RUN / "plan.json", RUN / "progress"
         prog.mkdir(exist_ok=True); shutil.chown(prog, u)
         try:
-            sudoers.write_text(f"{u} ALL=(ALL) NOPASSWD: ALL\n"); sudoers.chmod(0o440)        # only while this runs
+            sudoers.write_text(f"Defaults:{u} !authenticate\n{u} ALL=(ALL) NOPASSWD: ALL\n"); sudoers.chmod(0o440)        # only while this runs
             for x in shim: shutil.copy(LIB / "shim" / x.name, x); x.chmod(0o755)
             pf.write_text(json.dumps(plan)); pf.chmod(0o600); shutil.chown(pf, u)
             subprocess.run(["loginctl", "enable-linger", u], capture_output=True); time.sleep(2)
             env = {"HOME": f"/home/{u}", "USER": u, "LOGNAME": u, "SHELL": "/bin/bash", "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
                    "XDG_RUNTIME_DIR": f"/run/user/{uid}", "DBUS_SESSION_BUS_ADDRESS": f"unix:path=/run/user/{uid}/bus",
-                   "RPI_PORTAL_OFFLINE": "1", "LANG": "C.UTF-8", "DEBIAN_FRONTEND": "noninteractive"}
+                   "RPI_PORTAL_OFFLINE": "1", "LANG": "C.UTF-8", "DEBIAN_FRONTEND": "noninteractive",
+                   **{k: v for k, v in os.environ.items() if k.startswith("RPI_PORTAL_")}}
             p = subprocess.Popen(["runuser", "-u", u, "--", "python3", f"/home/{u}/.local/share/rpi-installer/portal/portal.py", "--plan", str(pf),
                                   "--progress", str(prog / "job.json")], env=env, cwd=f"/home/{u}", stdout=open(RUN / "apps.log", "w"), stderr=subprocess.STDOUT)
             while p.poll() is None:
@@ -201,6 +212,8 @@ def install(job, plan):
         portal.sh(j, ["raspi-config", "nonint", "do_hostname", s["host"]])
         Path("/etc/tidyos").mkdir(exist_ok=True); Path("/etc/tidyos/setup-done").write_text(time.strftime("%F %T\n"))
         shutil.copy(RUN / "apps.log", "/var/log/tidy-setup.log"); Path("/var/log/tidy-setup.log").chmod(0o640)
+        login(u, bool(s.get("autologin")))
+        subprocess.run(["systemctl", "enable", "tidy-cleanup.service"], capture_output=True)      # takes the temporary setup user away on the next start
         if "console" in (plan.get("settings") or []):
             subprocess.run(["systemctl", "set-default", "multi-user.target"], capture_output=True)
         src, desk = Path("/usr/share/applications/tidyos-pro.desktop"), Path(f"/home/{u}/Desktop/Apps")

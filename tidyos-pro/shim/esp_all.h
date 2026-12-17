@@ -84,6 +84,10 @@ static inline esp_err_t esp_ota_get_partition_description(const esp_partition_t 
 #define esp_flash_default_chip ((void *)0)
 static inline esp_err_t esp_flash_read(void * c, void * b, uint32_t a, uint32_t n) { (void)c; (void)b; (void)a; (void)n; return ESP_FAIL; }
 static inline esp_err_t esp_flash_get_size(void * c, uint32_t * s) { (void)c; *s = 0; return ESP_FAIL; }
+typedef struct { const char * base_path, * partition_label; size_t max_files; bool format_if_mount_failed; } esp_vfs_spiffs_conf_t;
+static inline esp_err_t esp_vfs_spiffs_register(const esp_vfs_spiffs_conf_t * c) { (void)c; return ESP_FAIL; } static inline esp_err_t esp_vfs_spiffs_unregister(const char * l) { (void)l; return ESP_OK; }
+static inline esp_err_t esp_intr_free(void * h) { (void)h; return ESP_OK; } static inline bool heap_caps_check_integrity(uint32_t c, bool p) { (void)c; (void)p; return true; }
+static inline esp_err_t rtc_gpio_pullup_en(int p) { (void)p; return 0; } static inline esp_err_t esp_sleep_enable_ext0_wakeup(int p, int l) { (void)p; (void)l; return 0; } static inline esp_err_t rtc_gpio_pulldown_dis(int p) { (void)p; return 0; }
 typedef int (*vprintf_like_t)(const char *, va_list);
 static inline vprintf_like_t esp_log_set_vprintf(vprintf_like_t f) { (void)f; return 0; }
 static inline esp_err_t esp_register_freertos_idle_hook_for_cpu(bool (*f)(void), int c) { (void)f; (void)c; return ESP_OK; }
@@ -99,6 +103,10 @@ static inline esp_err_t nvs_flash_erase(void) { return ESP_OK; }
 // pins: there are none
 typedef int gpio_num_t;
 enum { GPIO_NUM_NC = -1, GPIO_NUM_0 = 0, GPIO_NUM_39 = 39, GPIO_NUM_MAX = 55 };
+typedef int gpio_mode_t, adc1_channel_t, adc2_channel_t, adc_bits_width_t, adc_atten_t, gpio_drive_cap_t, dac_channel_t; typedef void * intr_handle_t; typedef void (*intr_handler_t)(void *);
+typedef struct { int x; } sdmmc_card_t; typedef struct { volatile uint32_t size:12, length:12, offset:5, sosf:1, eof:1, owner:1; const uint8_t * buf; struct { void * stqe_next; } qe; } lldesc_t;
+static inline esp_err_t gpio_pullup_dis(gpio_num_t p) { (void)p; return 0; } static inline esp_err_t gpio_pulldown_dis(gpio_num_t p) { (void)p; return 0; } static inline int gpio_get_level(gpio_num_t p) { (void)p; return 1; }
+static inline esp_err_t gpio_set_drive_capability(gpio_num_t p, int c) { (void)p; (void)c; return 0; }
 static inline esp_err_t gpio_reset_pin(gpio_num_t p) { (void)p; return 0; }
 static inline esp_err_t gpio_pullup_en(gpio_num_t p) { (void)p; return 0; }
 static inline esp_err_t gpio_set_direction(gpio_num_t p, int m) { (void)p; (void)m; return 0; }

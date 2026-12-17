@@ -1,0 +1,4 @@
+#pragma once
+#include "WiFi.h"
+class WiFiUDP : public Stream { int fd = -1; std::string in, out; size_t pos = 0; IPAddress from, to_; uint16_t fromPort = 0, toPort = 0; public: ~WiFiUDP() { stop(); } uint8_t begin(uint16_t); uint8_t begin(IPAddress, uint16_t p) { return begin(p); } uint8_t beginMulticast(IPAddress, uint16_t); void stop(); int beginPacket(IPAddress, uint16_t); int beginPacket(const char *, uint16_t); int endPacket(); using Print::write; size_t write(const uint8_t * b, size_t n) override { out.append((const char *)b, n); return n; } int parsePacket(); int available() override { return in.size() - pos; } int read() override { return pos < in.size() ? (uint8_t)in[pos++] : -1; } int read(uint8_t *, size_t); int read(char * b, size_t n) { return read((uint8_t *)b, n); } IPAddress remoteIP() { return from; } uint16_t remotePort() { return fromPort; } };
+typedef WiFiUDP NetworkUDP;
