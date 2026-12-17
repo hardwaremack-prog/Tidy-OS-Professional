@@ -1,0 +1,42 @@
+#!/bin/bash
+# tidy-clone /dev/nvme0n1 - copy this Tidy OS onto another drive and make it start from there. ERASES the drive.
+set -euo pipefail
+dev="$(readlink -f "${1:?which drive?}")"
+[ "$(id -u)" = 0 ] || { echo "needs root"; exit 1; }
+[ -b "$dev" ] || { echo "$dev isn't a drive"; exit 1; }
+[ "$(lsblk -dno TYPE "$dev")" = disk ] || [ -n "${TIDY_CLONE_TEST:-}" ] || { echo "$dev isn't a whole drive"; exit 1; }
+SRC="${TIDY_CLONE_SRC:-/}"; SRC="${SRC%/}"
+rootpart="$(findmnt -no SOURCE "${SRC:-/}")"; rootdisk="$(lsblk -no PKNAME "$rootpart" 2>/dev/null | head -1)"
+[ "/dev/$rootdisk" != "$dev" ] || { echo "that's the drive Tidy OS is running from"; exit 1; }
+[ ! -r /proc/mdstat ] || ! grep -q "$(basename "$dev")" /proc/mdstat || { echo "$dev is part of a RAID"; exit 1; }
+while read -r m; do [ -n "$m" ] && [ "$m" != "[SWAP]" ] && umount "$m"; done < <(lsblk -nro MOUNTPOINT "$dev")
+[ -z "$(lsblk -nro MOUNTPOINT "$dev" | grep . || true)" ] || { echo "$dev is in use"; exit 1; }
+used=$(( $(df -B1 --output=used "${SRC:-/}" | tail -1) )); size=$(blockdev --getsize64 "$dev")
+[ "$size" -gt $((used * 11 / 10 + 900000000)) ] || { echo "that drive is too small: it needs at least $((used * 11 / 10 / 1000000000 + 2)) GB"; exit 1; }
+p() { case "$dev" in *[0-9]) echo "${dev}p$1";; *) echo "$dev$1";; esac; }
+
+echo "Erasing $dev"
+wipefs -aq "$dev"
+label=dos; [ "$size" -lt 2199023255552 ] || label=gpt
+if [ $label = dos ]; then b=c; r=83; else b=EBD0A0A2-B9E5-4433-87C0-68B6B72699C7; r=0FC63DAF-8483-4772-8E79-3D69D8477DE4; fi
+printf 'label: %s\nstart=8MiB, size=512MiB, type=%s\nstart=520MiB, type=%s\n' $label $b $r | sfdisk -q "$dev"
+partprobe "$dev" 2>/dev/null || true; udevadm settle 2>/dev/null || true
+for _ in $(seq 20); do [ -b "$(p 2)" ] && break; sleep 0.5; done
+echo "Formatting"
+mkfs.vfat -F 32 -n bootfs "$(p 1)" >/dev/null
+mkfs.ext4 -qF -L rootfs "$(p 2)"
+t="$(mktemp -d)"; trap 'umount -R "$t" 2>/dev/null || true; rmdir "$t" 2>/dev/null || true' EXIT
+mount "$(p 2)" "$t"; mkdir -p "$t/boot/firmware"; mount "$(p 1)" "$t/boot/firmware"
+echo "Copying Tidy OS ($((used / 1000000)) MB)"
+rsync -aHAXx --numeric-ids --info=progress2 --no-inc-recursive --exclude=/tmp/* --exclude=/run/* --exclude=/var/tmp/* \
+    --exclude=/var/swap --exclude=/lost+found --exclude=/boot/firmware --exclude=/var/log/journal/* --exclude=/media/* --exclude=/mnt/* "${SRC}/" "$t/"
+rsync -rtx "${SRC}/boot/firmware/" "$t/boot/firmware/"
+echo "Making it start from there"
+b1="$(blkid -s PARTUUID -o value "$(p 1)")"; r1="$(blkid -s PARTUUID -o value "$(p 2)")"
+sed -i -E "s#^[^ \t]+([ \t]+/boot/firmware[ \t])#PARTUUID=$b1\1#; s#^[^ \t]+([ \t]+/[ \t])#PARTUUID=$r1\1#" "$t/etc/fstab"
+sed -i -E "s#root=[^ ]+#root=PARTUUID=$r1#; s# resize\b##" "$t/boot/firmware/cmdline.txt"
+grep -q "PARTUUID=$r1" "$t/boot/firmware/cmdline.txt" && grep -q "PARTUUID=$r1" "$t/etc/fstab" || { echo "couldn't set the start-up drive"; exit 1; }
+rm -f "$t"/etc/ssh/ssh_host_*_key*; : > "$t/etc/machine-id"
+sync; umount -R "$t"; trap - EXIT; rmdir "$t"
+fsck.ext4 -fp "$(p 2)" >/dev/null || [ $? -le 1 ]
+echo "Done. Tidy OS is on $dev."

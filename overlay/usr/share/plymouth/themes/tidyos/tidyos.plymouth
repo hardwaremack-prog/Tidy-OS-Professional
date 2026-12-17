@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Tidy OS Professional
+Description=The Tidy OS logo, a progress bar and a running list of everything that starts and stops
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/tidyos
+ScriptFile=/usr/share/plymouth/themes/tidyos/tidyos.script

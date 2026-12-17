@@ -1,0 +1,6 @@
+
+/* ---- Tidy OS ---- */
+#PanelToplevel { background-image: linear-gradient(to bottom, #1a70cf, #0055aa 55%, #004488); border-bottom: 1px solid #00305f; }
+#PanelToplevel button:checked { box-shadow: inset 0 -3px #ffd84d; }
+#sysmenu, #syssubmenu { border-radius: 0 0 8px 8px; }
+progressbar progress { background-color: #0055aa; }

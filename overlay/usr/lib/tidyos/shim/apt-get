@@ -1,0 +1,4 @@
+#!/bin/sh
+# Used only while Tidy Setup runs: everything the apps need is already on the card, so there is nothing to fetch.
+for a in "$@"; do case "$a" in update) exit 0;; esac; done
+exec /usr/bin/apt-get "$@"

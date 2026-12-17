@@ -1,0 +1,33 @@
+name: Build Tidy OS
+on:
+  workflow_dispatch: {inputs: {version: {description: "Version", default: "1.0"}, release: {description: "Put it on the Releases page", type: boolean, default: false}}}
+  push: {branches: [build]}
+permissions: {contents: write}
+jobs:
+  image:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y systemd-container rsync dosfstools parted fdisk psmisc >/dev/null
+      - name: Build the image
+        run: set -o pipefail; VERSION="${{ inputs.version || '1.0' }}" bash build/build.sh 2>&1 | tee build.log
+      - name: Test it
+        run: set -o pipefail; bash tests/image_test.sh 2>&1 | tee test.log
+      - name: Pack it
+        run: |
+          f="Tidy-OS-Professional-${{ inputs.version || '1.0' }}.img.xz"; xz -T0 -6 -c work/tidy.img > "out/$f"; rm work/tidy.img
+          (cd out; sha256sum "$f" > "$f.sha256"; ls -l | tee ../size.log)
+      - name: Save the notes
+        if: always()
+        run: |
+          git config user.name tidy-build; git config user.email tidy-build@users.noreply.github.com
+          mkdir -p /tmp/n; cp -r *.log shots /tmp/n/ 2>/dev/null || true; git checkout -q --orphan ci-notes; git rm -rfq --cached .; rm -f *.log; mkdir -p notes; cp -r /tmp/n/. notes/
+          git add -f notes; git commit -qm "build notes"; git push -qf origin ci-notes
+      - name: Keep the image for later
+        uses: actions/upload-artifact@v4
+        with: {name: image, path: out/, compression-level: 0, retention-days: 5}
+      - name: Release
+        if: inputs.release == true
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "v${{ inputs.version }}" out/* --title "Tidy OS Professional ${{ inputs.version }}" --notes-file docs/release.md
