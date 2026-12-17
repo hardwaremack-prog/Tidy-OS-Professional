@@ -1,0 +1,14 @@
+name: Look inside Raspberry Pi OS
+on: {workflow_dispatch: {}, push: {branches: [recon]}}
+permissions: {contents: write}
+jobs:
+  look:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tools/recon.sh 2>&1 | tee recon.txt
+      - name: Save the notes
+        if: always()
+        run: |
+          git config user.name tidy-build; git config user.email tidy-build@users.noreply.github.com
+          git checkout --orphan ci-notes; git rm -rfq --cached . ; git add -f recon.txt; git commit -qm "recon"; git push -f origin ci-notes
