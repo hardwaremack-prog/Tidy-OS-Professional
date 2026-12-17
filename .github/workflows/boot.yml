@@ -12,7 +12,7 @@ jobs:
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           id=$(gh run list -w build.yml -s success -L 1 --json databaseId -q '.[0].databaseId'); gh run download $id -n image -D out; mkdir -p work; xz -dT0 -c out/*.img.xz > work/tidy.img; rm -r out
-      - run: bash tests/boot_test.sh 2>&1 | tee boot.log
+      - run: bash tests/boot_debug.sh 2>&1 | tee boot.log
       - if: always()
         run: |
           git config user.name tidy-build; git config user.email tidy-build@users.noreply.github.com
