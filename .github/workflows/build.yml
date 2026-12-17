@@ -14,7 +14,8 @@ jobs:
       - name: Build the image
         run: set -o pipefail; VERSION="${{ inputs.version || '1.0' }}" bash build/build.sh 2>&1 | tee build.log
       - name: Test it
-        run: set -o pipefail; bash tests/image_test.sh 2>&1 | tee test.log; grep -q 'CLONE ok' test.log && grep -q 'failed: 0$' test.log && grep -q 'TidyOS Pro: 200' test.log && grep -q 'setup user is gone' test.log && test -s shots/setup-welcome.png
+        run: |
+          set -o pipefail; bash tests/image_test.sh 2>&1 | tee test.log; grep -q 'CLONE ok' test.log && grep -q 'failed: 0$' test.log && grep -q 'TidyOS Pro: 200' test.log && grep -q 'setup user is gone' test.log && test -s shots/setup-welcome.png
       - name: Boot it
         continue-on-error: true
         timeout-minutes: 30
