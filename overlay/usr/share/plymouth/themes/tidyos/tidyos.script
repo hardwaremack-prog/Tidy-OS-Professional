@@ -16,7 +16,7 @@ font = "DejaVu Sans Mono " + size;
 big = "DejaVu Sans " + Math.Int(size * 1.25);
 
 // ---- the bar (a white outline that fills up, as TidyOS does it)
-bw = Math.Int(760 * k); bh = Math.Int(26 * k); bx = W / 2 - bw / 2; by = H * 0.06 + 545 * k; e = 3;
+bw = Math.Int(760 * k); e = 3; if (k < 0.7) e = 2; bh = Math.Int(26 * k); if (bh < 4 * e + 5) bh = 4 * e + 5; bx = W / 2 - bw / 2; by = H * 0.06 + 545 * k;
 px = Image("px.png");
 fun box(x, y, w, h, z) { local.i = px.Scale(w, h); local.s = Sprite(local.i); local.s.SetPosition(x, y, z); return local.s; }
 t1 = box(bx, by, bw, e, 5); t2 = box(bx, by + bh - e, bw, e, 5); t3 = box(bx, by, e, bh, 5); t4 = box(bx + bw - e, by, e, bh, 5);
@@ -48,7 +48,7 @@ fun status(t) {
     tag[i].SetImage(ok);    tag[i].SetPosition(bx, top + i * lh, 10);                          tag[i].SetOpacity(a);
     line[i].SetImage(img[i]); line[i].SetPosition(bx + ok.GetWidth() + 14 * k, top + i * lh, 10); line[i].SetOpacity(a);
   }
-  if (off) bar(count / 60);
+  if (off) bar(count / 60); else bar(count / 130);
 }
 Plymouth.SetUpdateStatusFunction(status);
 fun progress(t, p) { if (!off) bar(p); }
