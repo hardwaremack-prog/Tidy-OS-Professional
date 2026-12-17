@@ -10,11 +10,15 @@ jobs:
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y systemd-container rsync dosfstools parted fdisk psmisc >/dev/null
+      - run: sudo apt-get update -qq && sudo apt-get install -y systemd-container rsync dosfstools parted fdisk psmisc qemu-system-arm qemu-utils socat imagemagick >/dev/null
       - name: Build the image
         run: set -o pipefail; VERSION="${{ inputs.version || '1.0' }}" bash build/build.sh 2>&1 | tee build.log
       - name: Test it
         run: set -o pipefail; bash tests/image_test.sh 2>&1 | tee test.log
+      - name: Boot it
+        continue-on-error: true
+        timeout-minutes: 30
+        run: bash tests/boot_test.sh 2>&1 | tee boot.log
       - name: Pack it
         run: |
           f="Tidy-OS-Professional-${{ inputs.version || '1.0' }}.img.xz"; xz -T0 -6 -c work/tidy.img > "out/$f"; rm work/tidy.img
