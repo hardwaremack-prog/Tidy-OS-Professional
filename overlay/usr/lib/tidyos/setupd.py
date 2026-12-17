@@ -41,6 +41,11 @@ def drives():
     return found
 
 
+def zones():
+    z = [ln.split("\t")[2] for ln in portal.read("/usr/share/zoneinfo/zone1970.tab").split("\n") if ln and ln[0] != "#"]
+    return sorted({*z, "America/Detroit", "America/New_York", "Etc/UTC"})
+
+
 def layouts():
     txt = portal.read("/usr/share/X11/xkb/rules/evdev.lst")
     m = re.search(r"! layout\n(.*?)\n\n", txt, re.S)
@@ -50,10 +55,9 @@ def layouts():
 def state():
     c = portal.catalog(); have = portal.bundled(); b = portal.board()
     items = [i for i in c["items"] if i["kind"] == "link" or i["repo"] in have]
-    zones = out("timedatectl", "list-timezones").split() or ["America/New_York"]
     return {"board": b, "catalog": {"owner": c["owner"], "categories": c["categories"], "items": items}, "installed": {}, "profile": None,
             "tidy": True, "demo": False, "job": bool(JOB), "taskmgr": "", "included": [i for i in INCLUDED if i in c["by"]],
-            "setup": {"zones": zones, "layouts": layouts(), "size": shutil.disk_usage("/").total // 10**9, "online": online(),
+            "setup": {"zones": zones(), "layouts": layouts(), "size": shutil.disk_usage("/").total // 10**9, "online": online(),
                       "locales": [["en_US.UTF-8", "English (United States)"], ["en_GB.UTF-8", "English (United Kingdom)"], ["en_CA.UTF-8", "English (Canada)"],
                                   ["en_AU.UTF-8", "English (Australia)"], ["es_ES.UTF-8", "Español (España)"], ["es_MX.UTF-8", "Español (México)"],
                                   ["fr_FR.UTF-8", "Français (France)"], ["fr_CA.UTF-8", "Français (Canada)"], ["de_DE.UTF-8", "Deutsch"],
@@ -127,7 +131,7 @@ def check_person(s):
     if u != "pi" and out("getent", "passwd", u): raise RuntimeError("That user name is used by the system. Pick another.")
     if len(pw) < 4 or "\n" in pw or "\0" in pw: raise RuntimeError("The password needs at least 4 characters.")
     if not HOST_RE.match(str(s.get("host", ""))): raise RuntimeError("The computer name can use letters, numbers and dashes.")
-    if s.get("zone") not in out("timedatectl", "list-timezones").split(): raise RuntimeError("Pick a time zone.")
+    if s.get("zone") not in zones(): raise RuntimeError("Pick a time zone.")
     if not re.match(r"[a-z]{2}_[A-Z]{2}\.UTF-8\Z", str(s.get("locale"))): raise RuntimeError("Pick a language.")
     if s.get("layout") not in [x[0] for x in layouts()]: raise RuntimeError("Pick a keyboard.")
 

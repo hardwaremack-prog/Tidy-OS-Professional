@@ -8,12 +8,13 @@ printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d; chmod +x /usr/sbin/polic
 
 step "Packages"
 apt-get update -qq
+for p in $(grep -v '^#' /tmp/build/packages.txt); do apt-cache show "$p" >/dev/null 2>&1 || { echo "!! no package called $p"; bad=1; }; done; [ -z "${bad:-}" ]
 apt-get install -y --no-install-recommends $(grep -v '^#' /tmp/build/packages.txt) 2>&1 | tail -3
 for s in mdadm mdcheck_start.timer mdcheck_continue.timer mdmonitor-oneshot.timer smartmontools podman-auto-update.timer podman.socket; do systemctl disable "$s" >/dev/null 2>&1 || true; done
 systemctl --global disable fluidsynth.service >/dev/null 2>&1 || true
 
 step "Python parts"
-python3 -m pip download -q -d $S/wheels pip setuptools wheel "meshtastic>=2.3" "pyserial>=3.5" "flask>=2.2" "customtkinter>=5.2" "netmiko>=4.3" sounddevice "pyrtlsdr==0.2.93"
+python3 -m pip download -q -d $S/wheels pip setuptools wheel "meshtastic>=2.3" "pyserial>=3.5" "flask>=2.2" "customtkinter>=5.2" "netmiko>=4.3" pytesseract sounddevice "pyrtlsdr==0.2.93"
 printf '[global]\nfind-links = %s/wheels\n' $S >> /etc/pip.conf
 ls $S/wheels | wc -l
 
