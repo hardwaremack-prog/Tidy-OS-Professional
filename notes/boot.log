@@ -1,0 +1,252 @@
+######## stock
+qemu-system-aarch64: terminating on signal 15 from pid 4358 (timeout)
+28
+[    5.381899] hub 1-0:1.0: 1 port detected
+[    5.388899] dwc_otg: FIQ disabled
+[    5.389880] dwc_otg: NAK holdoff enabled
+[    5.390718] dwc_otg: FIQ split-transaction FSM disabled
+[    5.393592] Module dwc_common_port init
+[    5.398843] usbcore: registered new interface driver uas
+[    5.400620] usbcore: registered new interface driver usb-storage
+[    5.404496] mousedev: PS/2 mouse device common for all mice
+[    5.409074] cpu cpu0: Cannot get clock for CPU0
+[    5.410020] raspberrypi-cpufreq raspberrypi-cpufreq: probe with driver raspberrypi-cpufreq failed with error -2
+[    5.412697] sdhci: Secure Digital Host Controller Interface driver
+[    5.413679] sdhci: Copyright(c) Pierre Ossman
+[    5.415112] sdhci-pltfm: SDHCI platform and OF driver helper
+[    5.417391] hid: raw HID events driver (C) Jiri Kosina
+[    5.419197] usbcore: registered new interface driver usbhid
+[    5.420368] usbhid: USB HID core driver
+[    5.438525] bcm2835_vchiq 3f00b840.mailbox: failed to set channelbase (response: f8100000)
+[    5.440091] bcm2835_vchiq 3f00b840.mailbox: arm: Could not initialize vchiq platform
+[    5.449949] hw perfevents: enabled with armv8_cortex_a53 PMU driver, 7 (0,8000003f) counters available
+[    5.458022] NET: Registered PF_PACKET protocol family
+[    5.461890] Key type dns_resolver registered
+[    5.528742] registered taskstats version 1
+[    5.532209] Loading compiled-in X.509 certificates
+[    5.559522] Demotion targets for Node 0: null
+[    5.561691] Key type .fscrypt registered
+[    5.563082] Key type fscrypt-provisioning registered
+[    5.588787] uart-pl011 3f201000.serial: cts_event_workaround enabled
+[    5.597739] 3f201000.serial: ttyAMA1 at MMIO 0x3f201000 (irq = 99, base_baud = 0) is a PL011 rev2
+[    5.601846] serial serial0: tty port ttyAMA1 registered
+[    5.618434] bcm2835-aux-uart 3f215040.serial: there is not valid maps for state default
+[    5.619376] raspberrypi-exp-gpio soc:firmware:expgpio: Failed to get GPIO 5 config (0 85)
+[    5.623641] raspberrypi-exp-gpio soc:firmware:expgpio: Failed to get GPIO 5 config (0 85)
+[    5.625801] reg-fixed-voltage cam1_regulator: setup of GPIO (default) failed: -5
+[    5.627061] reg-fixed-voltage cam1_regulator: error -EIO: can't get GPIO
+[    5.626974] bcm2835-aux-uart 3f215040.serial: error -EINVAL: unable to register 8250 port
+[    5.628565] reg-fixed-voltage cam1_regulator: probe with driver reg-fixed-voltage failed with error -5
+[    5.629846] bcm2835-aux-uart 3f215040.serial: probe with driver bcm2835-aux-uart failed with error -22
+[    5.647308] bcm2835-wdt bcm2835-wdt: Broadcom BCM2835 watchdog timer
+[    5.651235] bcm2835-power bcm2835-power: ASB register ID returned 0x00000000
+[    5.664789] mmc-bcm2835 3f300000.mmcnr: mmc_debug:0 mmc_debug2:0
+[    5.666459] mmc-bcm2835 3f300000.mmcnr: DMA channel allocated
+[    5.708423] of_cfs_init
+[    5.712395] of_cfs_init: OK
+[    5.716834] clk: Disabling unused clocks
+[    5.718817] PM: genpd: Disabling unused power domains
+[    5.785189] sdhost-bcm2835 3f202000.mmc: loaded - DMA enabled (>1)
+[    5.854769] mmc0: host does not support reading read-only switch, assuming write-enable
+[    5.861099] mmc0: new high speed SDHC card at address 4567
+[    5.871873] mmcblk0: mmc0:4567 QEMU! 16.0 GiB
+[    5.872263] Freeing unused kernel memory: 2048K
+[    5.876982] Run /init as init process
+[    5.878461]   with arguments:
+[    5.879687]     /init
+[    5.880657]     resize
+[    5.881543]     splash
+[    5.882402]   with environment:
+[    5.883269]     HOME=/
+[    5.884575]     TERM=linux
+[    5.903708]  mmcblk0: p1 p2
+[    5.908637] mmcblk0: mmc0:4567 QEMU! 16.0 GiB
+######## asis
+qemu-system-aarch64: terminating on signal 15 from pid 4388 (timeout)
+28
+[    6.157789] dwc_otg: FIQ disabled
+[    6.159136] dwc_otg: NAK holdoff enabled
+[    6.160063] dwc_otg: FIQ split-transaction FSM disabled
+[    6.161047] Module dwc_common_port init
+[    6.170396] usbcore: registered new interface driver uas
+[    6.172348] usbcore: registered new interface driver usb-storage
+[    6.177880] mousedev: PS/2 mouse device common for all mice
+[    6.182723] cpu cpu0: Cannot get clock for CPU0
+[    6.184218] raspberrypi-cpufreq raspberrypi-cpufreq: probe with driver raspberrypi-cpufreq failed with error -2
+[    6.187163] sdhci: Secure Digital Host Controller Interface driver
+[    6.188174] sdhci: Copyright(c) Pierre Ossman
+[    6.189541] sdhci-pltfm: SDHCI platform and OF driver helper
+[    6.195470] hid: raw HID events driver (C) Jiri Kosina
+[    6.197364] usbcore: registered new interface driver usbhid
+[    6.198337] usbhid: USB HID core driver
+[    6.215172] bcm2835_vchiq 3f00b840.mailbox: failed to set channelbase (response: f8100000)
+[    6.216532] bcm2835_vchiq 3f00b840.mailbox: arm: Could not initialize vchiq platform
+[    6.229402] hw perfevents: enabled with armv8_cortex_a53 PMU driver, 7 (0,8000003f) counters available
+[    6.239349] NET: Registered PF_PACKET protocol family
+[    6.247724] Key type dns_resolver registered
+[    6.320229] registered taskstats version 1
+[    6.324891] Loading compiled-in X.509 certificates
+[    6.477628] Demotion targets for Node 0: null
+[    6.480121] Key type .fscrypt registered
+[    6.481210] Key type fscrypt-provisioning registered
+[    6.503422] uart-pl011 3f201000.serial: cts_event_workaround enabled
+[    6.509043] 3f201000.serial: ttyAMA1 at MMIO 0x3f201000 (irq = 99, base_baud = 0) is a PL011 rev2
+[    6.514487] serial serial0: tty port ttyAMA1 registered
+[    6.521715] raspberrypi-exp-gpio soc:firmware:expgpio: Failed to get GPIO 5 config (0 85)
+[    6.525573] raspberrypi-exp-gpio soc:firmware:expgpio: Failed to get GPIO 5 config (0 85)
+[    6.526007] bcm2835-aux-uart 3f215040.serial: there is not valid maps for state default
+[    6.527512] reg-fixed-voltage cam1_regulator: setup of GPIO (default) failed: -5
+[    6.529167] reg-fixed-voltage cam1_regulator: error -EIO: can't get GPIO
+[    6.530816] reg-fixed-voltage cam1_regulator: probe with driver reg-fixed-voltage failed with error -5
+[    6.533726] bcm2835-aux-uart 3f215040.serial: error -EINVAL: unable to register 8250 port
+[    6.536142] bcm2835-aux-uart 3f215040.serial: probe with driver bcm2835-aux-uart failed with error -22
+[    6.544635] bcm2835-wdt bcm2835-wdt: Broadcom BCM2835 watchdog timer
+[    6.546699] bcm2835-power bcm2835-power: ASB register ID returned 0x00000000
+[    6.560822] mmc-bcm2835 3f300000.mmcnr: mmc_debug:0 mmc_debug2:0
+[    6.562181] mmc-bcm2835 3f300000.mmcnr: DMA channel allocated
+[    6.602607] of_cfs_init
+[    6.608496] of_cfs_init: OK
+[    6.616682] clk: Disabling unused clocks
+[    6.619490] PM: genpd: Disabling unused power domains
+[    6.690106] sdhost-bcm2835 3f202000.mmc: loaded - DMA enabled (>1)
+[    6.753825] mmc1: Failed to initialize a non-removable card
+[    6.761523] mmc0: host does not support reading read-only switch, assuming write-enable
+[    6.768482] mmc0: new high speed SDHC card at address 4567
+[    6.774731] Freeing unused kernel memory: 2048K
+[    6.780416] Run /init as init process
+[    6.782549]   with arguments:
+[    6.783845]     /init
+[    6.784768]     resize
+[    6.785632]     splash
+[    6.786700]   with environment:
+[    6.787873]     HOME=/
+[    6.788757]     TERM=linux
+[    6.789783] mmcblk0: mmc0:4567 QEMU! 16.0 GiB
+[    6.824285]  mmcblk0: p1 p2
+[    6.830634] mmcblk0: mmc0:4567 QEMU! 16.0 GiB
+######## nowdt
+qemu-system-aarch64: terminating on signal 15 from pid 4419 (timeout)
+1
+[   99.698336] zram: Added device: zram0
+[  100.299499] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[  100.566586] i2c_dev: i2c /dev entries driver
+[  100.720604] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[  100.742567] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[  100.757917] systemd[1]: modprobe@configfs.service: Consumed 1.224s CPU time, 2M memory peak.
+[  100.778160] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[  100.914570] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[  101.006925] EXT4-fs (mmcblk0p2): re-mounted 3750146a-d6e8-404a-b370-8521133e5377 r/w.
+[  101.010212] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[  101.214115] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[  101.318711] systemd[1]: regenerate_ssh_host_keys.service - Regenerate SSH host keys skipped, unmet condition check ConditionFirstBoot=yes
+[  101.433742] systemd[1]: Starting rpi-resize-swap-file.service - rpi-resize-var-swap-service - resize swapfile...
+[  101.679301] systemd[1]: Starting systemd-growfs-root.service - Grow Root File System...
+[  101.817277] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, no trigger condition checks were met.
+[  101.956142] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[  101.966519] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[  102.018673] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[  102.040234] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[  102.050053] systemd[1]: modprobe@efi_pstore.service: Consumed 1.342s CPU time, 2.2M memory peak.
+[  102.064289] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[  102.298148] systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[  103.013915] systemd-journald[304]: Collecting audit messages is disabled.
+[  103.560746] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[  103.939341] systemd[1]: Starting systemd-sysusers.service - Create System Users...
+[  105.241982] fuse: init (API version 7.45)
+[  105.338462] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[  105.356502] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[  105.371116] systemd[1]: modprobe@fuse.service: Consumed 1.868s CPU time, 2.2M memory peak.
+[  105.450545] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[  106.628213] systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[  106.650294] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  106.661934] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  106.663509] systemd[1]: modprobe@drm.service: Consumed 2.611s CPU time, 3.4M memory peak.
+[  107.329013] systemd[1]: Finished keyboard-setup.service - Set the console keyboard layout.
+[  108.490719] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[  108.856452] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[  108.904644] EXT4-fs (mmcblk0p2): resizing filesystem from 1773568 to 1773568 blocks
+[  109.032411] systemd[1]: Started systemd-journald.service - Journal Service.
+[  111.964064] systemd-journald[304]: Received client request to flush runtime journal.
+[  131.802018] loop0: detected capacity change from 0 to 1187840
+[  140.156743] zram: setup backing device /dev/disk/by-backingfile/var-swap
+[  140.236331] zram0: detected capacity change from 0 to 1875968
+[  150.026182] rpi-gpiomem 3f200000.gpiomem: window base 0x3f200000 size 0x00001000
+[  150.081627] rpi-gpiomem 3f200000.gpiomem: initialised 1 regions as /dev/gpiomem
+[  152.334957] Adding 937980k swap on /dev/zram0.  Priority:100 extents:1 across:937980k SS
+[  160.699687] Bluetooth: Core ver 2.22
+[  160.700433] NET: Registered PF_BLUETOOTH protocol family
+[  160.700688] Bluetooth: HCI device and connection manager initialized
+[  160.768136] Bluetooth: HCI socket layer initialized
+[  160.768593] Bluetooth: L2CAP socket layer initialized
+[  161.053513] Bluetooth: SCO socket layer initialized
+[  163.402178] Bluetooth: HCI UART driver ver 2.3
+[  163.402606] Bluetooth: HCI UART protocol H4 registered
+[  163.403244] Bluetooth: HCI UART protocol Three-wire (H5) registered
+[  163.406184] Bluetooth: HCI UART protocol Broadcom registered
+[  163.413444] raspberrypi-exp-gpio soc:firmware:expgpio: Failed to get GPIO 0 config (0 80)
+[  163.421703] raspberrypi-exp-gpio soc:firmware:expgpio: Failed to get GPIO 0 config (0 80)
+[  163.422113] hci_uart_bcm serial0-0: setup of GPIO shutdown failed: -5
+[  163.422428] hci_uart_bcm serial0-0: probe with driver hci_uart_bcm failed with error -5
+######## plain
+qemu-system-aarch64: terminating on signal 15 from pid 4450 (timeout)
+28
+[    6.157847] hub 1-0:1.0: 1 port detected
+[    6.164145] dwc_otg: FIQ disabled
+[    6.165113] dwc_otg: NAK holdoff enabled
+[    6.165918] dwc_otg: FIQ split-transaction FSM disabled
+[    6.166860] Module dwc_common_port init
+[    6.174098] usbcore: registered new interface driver uas
+[    6.175770] usbcore: registered new interface driver usb-storage
+[    6.179608] mousedev: PS/2 mouse device common for all mice
+[    6.184298] cpu cpu0: Cannot get clock for CPU0
+[    6.185285] raspberrypi-cpufreq raspberrypi-cpufreq: probe with driver raspberrypi-cpufreq failed with error -2
+[    6.187992] sdhci: Secure Digital Host Controller Interface driver
+[    6.188994] sdhci: Copyright(c) Pierre Ossman
+[    6.191749] sdhci-pltfm: SDHCI platform and OF driver helper
+[    6.196772] hid: raw HID events driver (C) Jiri Kosina
+[    6.198626] usbcore: registered new interface driver usbhid
+[    6.199964] usbhid: USB HID core driver
+[    6.220656] bcm2835_vchiq 3f00b840.mailbox: failed to set channelbase (response: f8100000)
+[    6.221983] bcm2835_vchiq 3f00b840.mailbox: arm: Could not initialize vchiq platform
+[    6.236594] hw perfevents: enabled with armv8_cortex_a53 PMU driver, 7 (0,8000003f) counters available
+[    6.245478] NET: Registered PF_PACKET protocol family
+[    6.252618] Key type dns_resolver registered
+[    6.332729] registered taskstats version 1
+[    6.338208] Loading compiled-in X.509 certificates
+[    6.372106] Demotion targets for Node 0: null
+[    6.374023] Key type .fscrypt registered
+[    6.375007] Key type fscrypt-provisioning registered
+[    6.396741] uart-pl011 3f201000.serial: cts_event_workaround enabled
+[    6.401962] 3f201000.serial: ttyAMA1 at MMIO 0x3f201000 (irq = 99, base_baud = 0) is a PL011 rev2
+[    6.405681] serial serial0: tty port ttyAMA1 registered
+[    6.412933] raspberrypi-exp-gpio soc:firmware:expgpio: Failed to get GPIO 5 config (0 85)
+[    6.413713] bcm2835-aux-uart 3f215040.serial: there is not valid maps for state default
+[    6.415905] raspberrypi-exp-gpio soc:firmware:expgpio: Failed to get GPIO 5 config (0 85)
+[    6.418005] reg-fixed-voltage cam1_regulator: setup of GPIO (default) failed: -5
+[    6.419156] reg-fixed-voltage cam1_regulator: error -EIO: can't get GPIO
+[    6.420988] reg-fixed-voltage cam1_regulator: probe with driver reg-fixed-voltage failed with error -5
+[    6.422005] bcm2835-aux-uart 3f215040.serial: error -EINVAL: unable to register 8250 port
+[    6.425009] bcm2835-aux-uart 3f215040.serial: probe with driver bcm2835-aux-uart failed with error -22
+[    6.434211] bcm2835-wdt bcm2835-wdt: Broadcom BCM2835 watchdog timer
+[    6.436767] bcm2835-power bcm2835-power: ASB register ID returned 0x00000000
+[    6.449711] mmc-bcm2835 3f300000.mmcnr: mmc_debug:0 mmc_debug2:0
+[    6.451143] mmc-bcm2835 3f300000.mmcnr: DMA channel allocated
+[    6.488406] of_cfs_init
+[    6.492312] of_cfs_init: OK
+[    6.497450] clk: Disabling unused clocks
+[    6.499158] PM: genpd: Disabling unused power domains
+[    6.573615] sdhost-bcm2835 3f202000.mmc: loaded - DMA enabled (>1)
+[    6.635750] mmc1: Failed to initialize a non-removable card
+[    6.647779] mmc0: host does not support reading read-only switch, assuming write-enable
+[    6.654067] mmc0: new high speed SDHC card at address 4567
+[    6.670764] mmcblk0: mmc0:4567 QEMU! 16.0 GiB
+[    6.700385]  mmcblk0: p1 p2
+[    6.702458] Freeing unused kernel memory: 2048K
+[    6.706710] Run /init as init process
+[    6.708221]   with arguments:
+[    6.709204]     /init
+[    6.710415]     resize
+[    6.710971] mmcblk0: mmc0:4567 QEMU! 16.0 GiB
+[    6.711274]   with environment:
+[    6.714593]     HOME=/
+[    6.715469]     TERM=linux
