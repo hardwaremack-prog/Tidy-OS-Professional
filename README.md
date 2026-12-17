@@ -21,6 +21,8 @@ You need an SD card of **16 GB or more** (32 GB is comfortable). Everything on t
 
 Tidy Setup opens by itself:
 
+![Tidy Setup](docs/setup.png)
+
 1. **Where to install.** Stay on this card, or copy to an NVMe, USB 3.0 drive or another SD card.
 2. **Language and time**, then **Wi-Fi** (you can skip it).
 3. **Your account.** Name, password, computer name.
@@ -54,6 +56,8 @@ Plus what comes on a normal Pi: Chromium, LibreOffice, Thonny, the file manager,
 
 ## TidyOS Pro on a Pi
 
+![TidyOS Pro in a window](docs/tidyos-pro.png)
+
 TidyOS Pro was written for ESP32 boards. Here it isn't in a virtual machine: the same 3.6.25 source is compiled to run directly on the Pi, so it starts in seconds and uses very little processor time. Open it from the **Tidy** menu or the Apps folder.
 
 - Its files are in the **TidyOS Pro** folder in your home folder. That folder is its "SD card".
@@ -78,7 +82,17 @@ Both show the Tidy logo with a running list of what the Pi is starting or stoppi
 
 ## What has been tested
 
-TESTED
+It **hasn't run on a real Pi yet**. Every build goes through these checks on GitHub's ARM machines:
+
+| Check | How |
+|---|---|
+| Kernel, start-up screen, services | Started in an emulated Raspberry Pi 3 (the emulator has no Pi 4 or 5). The watchdog, graphics driver and first-boot resize had to be switched off there; plain Raspberry Pi OS needs the same |
+| Tidy Setup opens by itself | The real image in a container, with a pretend screen |
+| Account, region and apps | The whole setup with **no network**: 90+ apps, no failures |
+| Desktop, menu, Task Manager, TidyOS Pro, Portal | Opened and photographed |
+| Copying to another drive | Copied to a pretend drive and compared, but not started from it |
+
+**Not tested:** a real Pi 4, 400, 5 or 500; starting from NVMe or USB; growing to fill the card; overclocking; Wi-Fi and Bluetooth; sound; a real OLED. PiPortal and Pironman Pilot weren't installed in the tests.
 
 ## Building it
 
