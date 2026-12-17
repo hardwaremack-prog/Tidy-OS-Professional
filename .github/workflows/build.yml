@@ -3,6 +3,7 @@ on:
   workflow_dispatch: {inputs: {version: {description: "Version", default: "1.0"}, release: {description: "Put it on the Releases page", type: boolean, default: false}}}
   push: {branches: [build]}
 permissions: {contents: write}
+concurrency: {group: build, cancel-in-progress: true}
 jobs:
   image:
     runs-on: ubuntu-24.04-arm

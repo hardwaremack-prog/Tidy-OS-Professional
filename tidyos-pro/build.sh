@@ -1,9 +1,9 @@
 #!/bin/bash
 # Builds TidyOS Pro as an ordinary Linux program for the Pi:  tidyos-pro/build.sh TIDY_PRO_PLUS_DIR OUT_FILE
 set -uo pipefail
-cd "$(dirname "$0")"; SRC="$(readlink -f "$1")"; OUT="$(readlink -m "$2")"; B="${BUILD:-/tmp/tidyos-pro-build}"; mkdir -p "$B/src"
-rsync -a --delete "$SRC/source/TidyOSPro/" "$B/src/app/"; rsync -a --delete "$SRC/libraries/FabGL/src/" "$B/src/fabgl/"
-python3 patch.py "$B/src"
+SRC="$(readlink -f "$1")"; OUT="$(readlink -m "$2")"; cd "$(dirname "$0")"; B="${BUILD:-/tmp/tidyos-pro-build}"; mkdir -p "$B/src"
+rsync -a --delete "$SRC/source/TidyOSPro/" "$B/src/app/"; rsync -a --delete "$SRC/libraries/FabGL/src/" "$B/src/fabgl/" || exit 1
+python3 patch.py "$B/src" || exit 1
 INC="${MORE_INC:-} -I$PWD/shim -I$B/src/fabgl -I$B/src/app"
 FL="-std=gnu++2a -O2 -g1 -fpermissive -w -fno-strict-aliasing -DTIDYOS_HTML5 -DTIDYOS_P4 -DTIDY_ALL_APPS=1 -DFABGL_EMULATED_NO=1 -include $PWD/shim/prefix.h"
 skip='p4_board|p4_es8311|p4_seriallog|vga_s3|clone|crashlog|usbfiles|oled\.cpp|led\.cpp|vgacontroller|update\.cpp'
