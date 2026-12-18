@@ -31,7 +31,7 @@ code{background:#e3eaf5;padding:2px 6px;border-radius:5px;font-size:.88em;overfl
 .g{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}.g.t{grid-template-columns:repeat(3,1fr)}
 figure{margin:0}figure a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line)}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-footer{padding:56px 0 48px;color:var(--soft);font-size:15px}
+footer.w{padding:56px 24px 48px;color:var(--soft);font-size:15px}
 @media(max-width:820px){.top,.g,.g.t,ol.s{grid-template-columns:1fr}header{padding:32px 0 40px}section{padding-top:40px}}
 </style>
 <header><div class="w top"><div>
@@ -46,7 +46,7 @@ footer{padding:56px 0 48px;color:var(--soft);font-size:15px}
 <section id="how"><h2>How to install</h2><p class="lead">Do this on any Windows, Mac or Linux computer with a card reader.</p>
 <ol class="s"><li><b>Get Raspberry Pi Imager</b>It’s free. <a href="https://www.raspberrypi.com/software/">Download it here</a>. You need version 2.0.3 or newer.</li>
 <li><b>Press the yellow button</b>Let your browser open Imager, then choose <b style="display:inline">Switch</b> when it asks about using this list.</li>
-<li><b>Pick your Pi and your card</b>Imager downloads, writes and checks it. Put the card in the Pi and turn it on.</li></ol>
+<li><b>Pick your Pi and your card</b>Imager downloads, writes and checks it. Put the card in the Pi and turn it on. No keyboard? Use your phone.</li></ol>
 <p class="note"><b>Everything on the card gets erased.</b> Use one of 16 GB or more. This is a first release that hasn’t been tried on a real Pi yet, so use a spare.</p>
 <details><summary>The button does nothing</summary><p>Your Imager is probably older than 2.0.3. Update it, or open Imager and go to <b>App Options</b>, <b>Content Repository</b>, <b>Use custom URL</b>, then paste:</p><p><code>https://raw.githubusercontent.com/hardwaremack-prog/Tidy-OS-Professional/main/site/tidyos.json</code></p><p>You can also download the image, then pick <b>Use custom</b> in any version of Imager.</p></details></section>
 <section id="setup"><h2>The first start</h2><p class="lead">Setup opens by itself and works without the internet. These show a Pi 500 with made-up drives.</p><div class="g" data-g="setup"></div></section>
@@ -56,7 +56,7 @@ footer{padding:56px 0 48px;color:var(--soft);font-size:15px}
 </main>
 <footer class="w"><a href="https://github.com/hardwaremack-prog/Tidy-OS-Professional">Source, full instructions and what’s been tested</a>. Built on Raspberry Pi OS. Not made by or connected with Raspberry Pi Ltd.</footer>
 <script>
-const P={/*PICS*/};
+const P={"setup": [["setup-phone", "No keyboard? Scan the code and set it up from your phone"], ["phone", "The same setup on the phone"], ["bluetooth", "Ctrl+Alt+B connects a Bluetooth mouse or keyboard"], ["setup-drive", "Stay on the card or copy to NVMe, USB or another card"], ["setup-pi", "Pick your Pi and its speed level"], ["setup-games", "Tick the games and apps you want"]], "desk": [["desktop", "Your folders and icons"], ["taskmgr", "RPi Task Manager"], ["tidyos-pro", "TidyOS Pro in its own window"], ["overdrive", "Overdrive, for showing off a Pi 5 or 500"]], "games": [["dusk-glider", "Dusk Glider"], ["sim-fish", "Sim Fish"], ["dead-mall", "Dead Mall Arena LAN"], ["deep-drill", "Deep Drill"], ["blueprint", "Blueprint City"], ["frostfall", "Fernlight Frostfall"]], "boot": [["start-up", "Starting"], ["shutdown", "Shutting down"]]};
 for(const d of document.querySelectorAll('[data-g]'))for(const [f,c] of P[d.dataset.g]||[]){const n=document.createElement('figure');n.innerHTML=`<a href="shots/${f}.jpg"><img loading="lazy" width="1600" height="900" src="shots/${f}.jpg"></a><figcaption></figcaption>`;n.querySelector('img').alt=c;n.lastChild.textContent=c;d.append(n)}
 fetch('https://raw.githubusercontent.com/hardwaremack-prog/Tidy-OS-Professional/main/site/tidyos.json').then(r=>r.json()).then(j=>{const o=j.os_list[0];dl.href=o.url;
 live.textContent=`Newest: ${o.name.split(' ').pop()}, ${new Date(o.release_date+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}. ${(o.image_download_size/1e9).toFixed(1)} GB download.`}).catch(()=>{});

@@ -242,13 +242,30 @@ def load(p):
 
 
 def view(since):
-    v = JOB.view(since); c = getattr(JOB, "child", None); v["kind"] = getattr(JOB, "kind", "")
+    v = JOB.view(since); c = getattr(JOB, "child", None); v["kind"] = getattr(JOB, "kind", ""); v["auto"] = getattr(JOB, "auto", False) or (phone.ST["on"] and JOB.done)
     if c:                                  # show each app as its own line instead of one long "Games and apps"
         i = next(k for k, s in enumerate(v["steps"]) if s["id"] == "apps")
         v["steps"][i:i + 1] = c["steps"]
         v["lines"] = (v["lines"] + [x for x in c["lines"]])[-400:]; v["all"] = True
         v["nvme"] = c["nvme"]
     return v
+
+
+def leave(how):
+    (RUN / "url").unlink(missing_ok=True)
+    nvme = JOB and how == "reboot" and ((getattr(JOB, "child", None) or {}).get("nvme"))
+
+    def go():
+        if nvme and subprocess.run(["/usr/local/bin/rpi500-helper", "nvme", "on"]).returncode == 0: return
+        subprocess.run(["systemctl", how])
+    threading.Timer(1, go).start()
+
+
+def work(j):
+    j.run()
+    if phone.ST["on"] and not any(s["status"] == "fail" and s["id"] in ("copy", "account") for s in j.steps):
+        j.auto = True; time.sleep(60)                    # nobody may be able to press Restart here, and the phone may have dropped off
+        leave("reboot")
 
 
 class H(BaseHTTPRequestHandler):
@@ -305,7 +322,7 @@ class H(BaseHTTPRequestHandler):
                     j = portal.Job("Setting up Tidy OS" if self.path == "/api/install" else "Copying Tidy OS")
                     (install if self.path == "/api/install" else clone)(j, d)
                     JOB = j
-                threading.Thread(target=j.run, daemon=True).start()
+                threading.Thread(target=work, args=(j,), daemon=True).start()
             elif self.path == "/api/check": check_person(d)
             elif self.path == "/api/wifi": join_wifi(d)
             elif self.path == "/api/bt": phone.bt_pair(str(d.get("mac")), str(d.get("name") or "It")[:60])
@@ -314,14 +331,7 @@ class H(BaseHTTPRequestHandler):
             elif self.path == "/api/stop": pass
             elif self.path in ("/api/reboot", "/api/poweroff"):
                 if busy: raise RuntimeError("Wait until it's finished.")
-                (RUN / "url").unlink(missing_ok=True)
-                how = "reboot" if self.path == "/api/reboot" else "poweroff"
-                nvme = JOB and how == "reboot" and ((getattr(JOB, "child", None) or {}).get("nvme"))
-
-                def go():
-                    if nvme and subprocess.run(["/usr/local/bin/rpi500-helper", "nvme", "on"]).returncode == 0: return
-                    subprocess.run(["systemctl", how])
-                threading.Timer(1, go).start()
+                leave("reboot" if self.path == "/api/reboot" else "poweroff")
             else: return self.send(404, {"error": "not found"})
             self.send(200, {"ok": True})
         except (RuntimeError, KeyError, ValueError, OSError, StopIteration) as e:

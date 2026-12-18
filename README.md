@@ -4,7 +4,7 @@
 
 A ready-to-flash system for the **Raspberry Pi 4, 400, 5 and 500 / 500+**. It is Raspberry Pi OS underneath, so everything that runs on a Pi runs here, with its own start-up, look, setup and apps. Every game and app is already on the card, so you can set it up without the internet.
 
-**[Download the image](https://github.com/hardwaremack-prog/Tidy-OS-Professional/releases/latest)**
+**[Install it](https://hardwaremack-prog.github.io/Tidy-OS-Professional/)** (opens Raspberry Pi Imager and always writes the newest version) or **[download the image](https://github.com/hardwaremack-prog/Tidy-OS-Professional/releases/latest)**
 
 ![The desktop and menu](docs/desktop.png)
 
@@ -12,10 +12,11 @@ A ready-to-flash system for the **Raspberry Pi 4, 400, 5 and 500 / 500+**. It is
 
 You need an SD card of **16 GB or more** (32 GB is comfortable). Everything on the card gets erased.
 
-1. Download the `.img.xz` file. Don't unzip it.
-2. Open [Raspberry Pi Imager](https://www.raspberrypi.com/software/). Choose your Pi, then for the operating system pick **Use custom** and choose the file.
-3. Pick the card. If it offers to apply settings, say **No**: Tidy Setup asks for all of that.
-4. Write it, put the card in the Pi and turn it on.
+**The quick way.** Get [Raspberry Pi Imager](https://www.raspberrypi.com/software/) 2.0.3 or newer, open the [install page](https://hardwaremack-prog.github.io/Tidy-OS-Professional/) and press the yellow button. Choose **Switch** when Imager asks about the list, then pick your Pi and your card. Imager downloads the newest version straight onto the card.
+
+**With a downloaded image.** Get the `.img.xz` file from Releases and don't unzip it. In Imager pick your Pi, then **Use custom**, then the file. If it offers to apply settings, say **No**: Tidy Setup asks for all of that.
+
+Put the card in the Pi and turn it on.
 
 ## First start
 
@@ -30,6 +31,16 @@ Tidy Setup opens by itself:
 5. **Server or workstation, games, apps and settings.** Tick what you want and press **Install**.
 
 It restarts when it's done. Your icons are in folders on the Desktop.
+
+### No mouse, or no keyboard
+
+- **No mouse:** press **Ctrl+Alt+B**, put a Bluetooth mouse in pairing mode, choose it with the arrow keys and press Enter. The same keys work later on the desktop.
+- **No keyboard:** the Pi notices and shows two codes. Point your phone's camera at the first to join the Pi's own temporary Wi-Fi, and Setup opens on the phone. If it doesn't, scan the second. Do everything there, including your home Wi-Fi and pairing a Bluetooth mouse or keyboard. The Pi restarts by itself when it's done.
+- **A Bluetooth keyboard and nothing else:** put it in pairing mode next to the Pi and it connects by itself. If a code appears on the screen, type it on the new keyboard and press Enter.
+
+The temporary Wi-Fi has a new password every time, works only during Setup and needs the code from your screen.
+
+![Setting up from a phone](site/shots/phone.jpg)
 
 ### Installing to another drive
 
@@ -66,6 +77,15 @@ TidyOS Pro was written for ESP32 boards. Here it isn't in a virtual machine: the
 - It answers only on the Pi itself. To open it from other computers, run `/usr/lib/tidyos/tidyos-pro --lan`. There is no password, so only do that on a network you trust.
 - New versions of it come with new versions of Tidy OS, not with Update All.
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Setup without a keyboard](site/shots/setup-phone.jpg)<br>Setup without a keyboard | ![Picking games](site/shots/setup-games.jpg)<br>Picking games |
+| ![Desktop](site/shots/desktop.jpg)<br>Desktop | ![Task Manager](site/shots/taskmgr.jpg)<br>Task Manager |
+| ![Dusk Glider](site/shots/dusk-glider.jpg)<br>Dusk Glider | ![Sim Fish](site/shots/sim-fish.jpg)<br>Sim Fish |
+| ![Overdrive](site/shots/overdrive.jpg)<br>Overdrive | ![Speed levels](site/shots/setup-pi.jpg)<br>Speed levels |
+
 ## Start-up and shutdown
 
 Both show the Tidy logo with a running list of what the Pi is starting or stopping. Press **Esc** for the plain text log.
@@ -90,9 +110,11 @@ It **hasn't run on a real Pi yet**. Every build goes through these checks on Git
 | Tidy Setup opens by itself | The real image in a container, with a pretend screen |
 | Account, region and apps | The whole setup with **no network**: 90+ apps, no failures |
 | Desktop, menu, Task Manager, TidyOS Pro, Portal | Opened and photographed |
+| Setting up from a phone | Simulated Wi-Fi: joined the Pi's network, Setup opened, home Wi-Fi saved, refused without the code |
+| Ctrl+Alt+B during Setup | Real key presses with a pretend Bluetooth mouse |
 | Copying to another drive | Copied to a pretend drive and compared, but not started from it |
 
-**Not tested:** a real Pi 4, 400, 5 or 500; starting from NVMe or USB; growing to fill the card; overclocking; Wi-Fi and Bluetooth; sound; a real OLED. PiPortal and Pironman Pilot weren't installed in the tests.
+**Not tested:** a real Pi 4, 400, 5 or 500; starting from NVMe or USB; growing to fill the card; overclocking; real Wi-Fi and Bluetooth, including a real phone; the install link in Imager itself; sound; a real OLED. PiPortal and Pironman Pilot weren't installed in the tests.
 
 ## Building it
 
@@ -103,6 +125,7 @@ GitHub builds the image from this repository: push to the `build` branch, or run
 | `build/` | Makes the image |
 | `overlay/` | Files added to Raspberry Pi OS: Setup, theme, start-up screen |
 | `tidyos-pro/` | Makes TidyOS Pro run on Linux |
+| `site/` | The install page, and the list Imager reads |
 | `art/`, `tools/` | The logo and what draws it |
 | `tests/` | The checks every build goes through |
 
