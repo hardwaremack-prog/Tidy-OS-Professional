@@ -22,9 +22,9 @@ case "$*" in show) echo "Controller AA:BB:CC:00:11:22 (public)"; echo "	Powered:
 B
 chmod 755 /usr/local/bin/bluetoothctl; K='/opt/test/wtype -M ctrl -M alt -k b -m alt -m ctrl'
 fresh() { pkill -f tidyos/setup; pkill -u $W; sleep 2; rm -rf /run/tidy-setup /tmp/tidy-setup-browser; }
-shot $W setup-welcome 60 true
+shot $W setup-welcome 95 true
 fresh; shot $W setup-bluetooth 75 "sleep 45; $K"; cat /tmp/fake-bt
-fresh; shot $W setup-bluetooth-paired 85 "sleep 45; $K; sleep 14; /opt/test/wtype -k Return"; tail -8 /tmp/fake-bt
+fresh; shot $W setup-bluetooth-paired 85 "sleep 45; $K; sleep 14; /opt/test/wtype -s 2500 -k Return -s 1500"; tail -8 /tmp/fake-bt
 fresh; : > /etc/tidyos/test-inputs; shot $W setup-phone 80 true; cat /tmp/tidy-setup.log; fresh; printf "$KB" > /etc/tidyos/test-inputs
 [ -e /opt/test/quick ] && exit 0
 RPI_PORTAL_DT=/opt/dt python3 /usr/lib/tidyos/setupd.py >/opt/test/setupd.log 2>&1 &
