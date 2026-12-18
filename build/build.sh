@@ -25,7 +25,7 @@ sudo chown -R root:root "$R/usr/lib/tidyos" "$R/usr/share/tidyos"; sudo chmod 75
 step "Tidy OS"
 PRO=f3335c1ffbfdcb11c5c8b9bdb5affcc79a44c884      # the TidyOS Pro (3.6.25) these Pi changes were made for
 git init -q "$W/pro"; git -C "$W/pro" fetch -q --depth 1 https://github.com/hardwaremack-prog/Tidy-Pro-Plus "$PRO"; git -C "$W/pro" checkout -q FETCH_HEAD
-sudo mkdir -p "$R/tmp/build/Tidy-Pro-Plus"; sudo cp -r build/packages.txt tidyos-pro "$R/tmp/build/"; sudo cp -r "$W/pro/source" "$W/pro/libraries" "$R/tmp/build/Tidy-Pro-Plus/"
+sudo mkdir -p "$R/tmp/build/Tidy-Pro-Plus"; sudo cp -r build/packages.txt build/bluetooth.sh tidyos-pro "$R/tmp/build/"; sudo cp -r "$W/pro/source" "$W/pro/libraries" "$R/tmp/build/Tidy-Pro-Plus/"
  sudo cp build/chroot.sh "$R/tmp/chroot.sh"
 sudo mv "$R/etc/resolv.conf" "$R/etc/resolv.conf.keep" 2>/dev/null || true; sudo cp -L /etc/resolv.conf "$R/etc/resolv.conf"
 sudo chroot "$R" /bin/bash /tmp/chroot.sh "$VER" "$base"
