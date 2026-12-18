@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install Tidy OS Professional</title>
+<meta name="description" content="Put Tidy OS Professional on a Raspberry Pi 4, 400, 5 or 500 card in one click.">
+<link rel="icon" href="logo.png">
+<style>
+:root{--blue:#0054a8;--deep:#002d62;--sun:#ffd43b;--ink:#10203a;--soft:#51617c;--line:#d5deea;--bg:#edf2fa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.55 Inter,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+header{background:linear-gradient(#0f6fd2,#003a7a 78%,var(--deep));color:#fff;padding:56px 0 64px}
+.top{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+.brand{display:flex;align-items:center;gap:14px;font-weight:700;margin-bottom:24px}.brand img{width:52px}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.1;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance}
+header p{margin:0 0 24px;color:#dbe9fb;max-width:34em}
+.b{display:inline-block;border-radius:10px;padding:14px 24px;font-weight:700;text-decoration:none;background:var(--sun);color:#1d2433}
+.b:hover{background:#ffe070}.b.q{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80}.b.q:hover{background:#ffffff1c}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+#live{margin:20px 0 0;font-size:15px;color:#dbe9fb;min-height:1.55em}
+img{max-width:100%;height:auto;display:block}
+.pic{border-radius:12px;box-shadow:0 14px 40px #00173a66}
+section{padding:56px 0 0}h2{font-size:28px;letter-spacing:-.01em;margin:0 0 8px}.lead{color:var(--soft);margin:0 0 24px;max-width:44em}
+ol.s{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+ol.s li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+ol.s li:before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;margin-bottom:12px}
+ol.s b{display:block;margin-bottom:4px}a{color:var(--blue)}
+.note{background:#fff3d1;border-left:4px solid #d99a00;padding:14px 18px;margin:24px 0 0;border-radius:0 8px 8px 0}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin-top:14px}summary{cursor:pointer;font-weight:600}
+code{background:#e3eaf5;padding:2px 6px;border-radius:5px;font-size:.88em;overflow-wrap:anywhere}
+.g{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}.g.t{grid-template-columns:repeat(3,1fr)}
+figure{margin:0}figure a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line)}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+footer{padding:56px 0 48px;color:var(--soft);font-size:15px}
+@media(max-width:820px){.top,.g,.g.t,ol.s{grid-template-columns:1fr}header{padding:32px 0 40px}section{padding-top:40px}}
+</style>
+<header><div class="w top"><div>
+<div class="brand"><img src="logo.png" alt="" width="52" height="52">Tidy OS Professional</div>
+<h1>Put Tidy OS on your Raspberry Pi</h1>
+<p>For the Pi 4, 400, 5 and 500 / 500+. One click downloads the newest version and writes it straight to your card.</p>
+<div class="row"><a class="b" href="rpi-imager://open?repo=https://raw.githubusercontent.com/hardwaremack-prog/Tidy-OS-Professional/main/site/tidyos.json">Install with Raspberry Pi Imager</a>
+<a class="b q" id="dl" href="https://github.com/hardwaremack-prog/Tidy-OS-Professional/releases/latest">Download the image</a></div>
+<p id="live" role="status"></p>
+</div><img class="pic" src="shots/menu.jpg" width="1600" height="900" alt="The Tidy OS desktop with the menu open from the blue bar"></div></header>
+<main class="w">
+<section id="how"><h2>How to install</h2><p class="lead">Do this on any Windows, Mac or Linux computer with a card reader.</p>
+<ol class="s"><li><b>Get Raspberry Pi Imager</b>It’s free. <a href="https://www.raspberrypi.com/software/">Download it here</a>. You need version 2.0.3 or newer.</li>
+<li><b>Press the yellow button</b>Let your browser open Imager, then choose <b style="display:inline">Switch</b> when it asks about using this list.</li>
+<li><b>Pick your Pi and your card</b>Imager downloads, writes and checks it. Put the card in the Pi and turn it on.</li></ol>
+<p class="note"><b>Everything on the card gets erased.</b> Use one of 16 GB or more. This is a first release that hasn’t been tried on a real Pi yet, so use a spare.</p>
+<details><summary>The button does nothing</summary><p>Your Imager is probably older than 2.0.3. Update it, or open Imager and go to <b>App Options</b>, <b>Content Repository</b>, <b>Use custom URL</b>, then paste:</p><p><code>https://raw.githubusercontent.com/hardwaremack-prog/Tidy-OS-Professional/main/site/tidyos.json</code></p><p>You can also download the image, then pick <b>Use custom</b> in any version of Imager.</p></details></section>
+<section id="setup"><h2>The first start</h2><p class="lead">Setup opens by itself and works without the internet. These show a Pi 500 with made-up drives.</p><div class="g" data-g="setup"></div></section>
+<section id="desk"><h2>The desktop</h2><p class="lead">Everything a Raspberry Pi comes with, plus your own apps.</p><div class="g" data-g="desk"></div></section>
+<section id="games"><h2>Games</h2><p class="lead">All on the card, with icons on the Desktop.</p><div class="g t" data-g="games"></div></section>
+<section id="boot"><h2>Start-up and shutdown</h2><p class="lead">Both list what the Pi is doing. Press Esc for the full text.</p><div class="g" data-g="boot"></div></section>
+</main>
+<footer class="w"><a href="https://github.com/hardwaremack-prog/Tidy-OS-Professional">Source, full instructions and what’s been tested</a>. Built on Raspberry Pi OS. Not made by or connected with Raspberry Pi Ltd.</footer>
+<script>
+const P={/*PICS*/};
+for(const d of document.querySelectorAll('[data-g]'))for(const [f,c] of P[d.dataset.g]||[]){const n=document.createElement('figure');n.innerHTML=`<a href="shots/${f}.jpg"><img loading="lazy" width="1600" height="900" src="shots/${f}.jpg"></a><figcaption></figcaption>`;n.querySelector('img').alt=c;n.lastChild.textContent=c;d.append(n)}
+fetch('https://raw.githubusercontent.com/hardwaremack-prog/Tidy-OS-Professional/main/site/tidyos.json').then(r=>r.json()).then(j=>{const o=j.os_list[0];dl.href=o.url;
+live.textContent=`Newest: ${o.name.split(' ').pop()}, ${new Date(o.release_date+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}. ${(o.image_download_size/1e9).toFixed(1)} GB download.`}).catch(()=>{});
+</script>
+</html>

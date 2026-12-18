@@ -11,7 +11,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y systemd-container fdisk >/dev/null
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          set -e; mkdir -p dl work; gh release download -D dl; (cd dl; sha256sum -c *.sha256)
+          set -e; mkdir -p dl work; gh release download -p '*.img.xz*' -D dl; (cd dl; sha256sum -c *.sha256)
           v=$(gh release view --json tagName -q .tagName); export RELEASE_DATE=$(gh release view --json publishedAt -q '.publishedAt[:10]')
           xz -dT0 -c dl/*.img.xz > work/tidy.img; python3 tools/make_list.py "${v#v}" work/tidy.img dl/*.img.xz tidyos.json; rm -r dl
       - run: bash tests/tour.sh 2>&1 | tee tour.log
