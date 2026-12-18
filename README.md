@@ -102,7 +102,7 @@ Both show the Tidy logo with a running list of what the Pi is starting or stoppi
 
 ## What has been tested
 
-It **hasn't run on a real Pi yet**. Every build goes through these checks on GitHub's ARM machines:
+It has run on **one real Pi so far**, from the 5 / 500 family. Every build goes through these checks on GitHub's ARM machines:
 
 | Check | How |
 |---|---|
@@ -114,7 +114,7 @@ It **hasn't run on a real Pi yet**. Every build goes through these checks on Git
 | Ctrl+Alt+B during Setup | Real key presses with a pretend Bluetooth mouse |
 | Copying to another drive | Copied to a pretend drive and compared, but not started from it |
 
-**Not tested:** a real Pi 4, 400, 5 or 500; starting from NVMe or USB; growing to fill the card; overclocking; real Wi-Fi and Bluetooth, including a real phone; the install link in Imager itself; sound; a real OLED. PiPortal and Pironman Pilot weren't installed in the tests.
+**Not tested:** a real Pi 4 or 400; starting from NVMe or USB; growing to fill the card; overclocking; real Wi-Fi and Bluetooth, including a real phone; the install link in Imager itself; sound; a real OLED. PiPortal and Pironman Pilot weren't installed in the tests.
 
 ## Building it
 

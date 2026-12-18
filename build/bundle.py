@@ -7,17 +7,17 @@ ONLINE = {"pip", "halo-studio", "cutwise"}                    # these fetch giga
 want = {}
 for i in cat["items"]:
     if i["kind"] == "link" or i["id"] in ONLINE: continue
-    w = want.setdefault(i["repo"], {"files": set(), "all": False, "skip": None, "paths": set()})
+    w = want.setdefault(i["repo"], {"files": set(), "all": False, "skip": None, "paths": set(), "owner": i.get("owner") or cat["owner"]})
     if i.get("files"): w["files"] |= set(i["files"])
     else:
         w["all"] = True; s = set(i.get("skip", ()))
         pre = i["path"].rstrip("/") + "/" if i.get("path") else ""
         s = {pre + x for x in s}; w["skip"] = s if w["skip"] is None else w["skip"] & s; w["paths"].add(pre)
-want["Pi-Task-Manager-HotSpot"] = {"files": set(), "all": True, "skip": set(), "paths": {"rpi400-taskmgr/", "rpi500-taskmgr/"}}
+want["Pi-Task-Manager-HotSpot"] = {"files": set(), "all": True, "skip": set(), "paths": {"rpi400-taskmgr/", "rpi500-taskmgr/"}, "owner": cat["owner"]}
 shas, total = {}, 0
 for repo, w in sorted(want.items()):
     with tempfile.TemporaryDirectory() as t:
-        subprocess.run(["git", "clone", "-q", "--depth", "1", f"https://github.com/{cat['owner']}/{repo}", t], check=True)
+        subprocess.run(["git", "clone", "-q", "--depth", "1", f"https://github.com/{w['owner']}/{repo}", t], check=True)
         sha = subprocess.run(["git", "-C", t, "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
         raw = subprocess.run(["git", "-C", t, "archive", "--format=tar", f"--prefix={repo}/", "HEAD"], capture_output=True, check=True).stdout
     buf = io.BytesIO()

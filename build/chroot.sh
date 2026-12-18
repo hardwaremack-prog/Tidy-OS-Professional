@@ -76,6 +76,7 @@ for f in /etc/xdg/pcmanfm/default/{desktop,wizard}-items-*.conf; do
 sed -i -e 's#^wallpaper=.*#wallpaper=/usr/share/tidyos/wallpaper.jpg#; s#^default-user-image=.*#default-user-image=/usr/share/tidyos/logo.png#; s/^gtk-theme-name=.*/gtk-theme-name=TidyOS/; s/^gtk-icon-theme-name=.*/gtk-icon-theme-name=TidyOS/; s/^desktop_bg=.*/desktop_bg=#00550055aaaa/' /etc/lightdm/pi-greeter.conf
 mkdir -p /etc/xdg/libfm; [ -f /etc/xdg/libfm/libfm.conf ] && { grep -q quick_exec /etc/xdg/libfm/libfm.conf || sed -i 's/^\[config\]/[config]\nquick_exec=1/' /etc/xdg/libfm/libfm.conf; }
 
+grep -rIl renderer-accessibility /etc/chromium* /usr/bin/chromium* /usr/lib/chromium*/*.sh 2>/dev/null || true
 step "Ctrl+Alt+B for Bluetooth"
 bash /tmp/build/bluetooth.sh
 
