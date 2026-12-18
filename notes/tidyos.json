@@ -1,0 +1,47 @@
+{
+  "imager": {
+    "default_os": "Tidy OS Professional 1.0",
+    "devices": [
+      {
+        "name": "Raspberry Pi 5, 500 or 500+",
+        "description": "Also Compute Module 5",
+        "icon": "https://raw.githubusercontent.com/hardwaremack-prog/Tidy-OS-Professional/main/art/logo-256.png",
+        "tags": [
+          "pi5-64bit"
+        ],
+        "matching_type": "exclusive",
+        "architecture": "armv8"
+      },
+      {
+        "name": "Raspberry Pi 4 or 400",
+        "description": "Also Compute Module 4",
+        "icon": "https://raw.githubusercontent.com/hardwaremack-prog/Tidy-OS-Professional/main/art/logo-256.png",
+        "tags": [
+          "pi4-64bit"
+        ],
+        "matching_type": "exclusive",
+        "architecture": "armv8"
+      }
+    ]
+  },
+  "os_list": [
+    {
+      "name": "Tidy OS Professional 1.0",
+      "description": "Raspberry Pi OS with the Tidy desktop and every game and app on the card",
+      "icon": "https://raw.githubusercontent.com/hardwaremack-prog/Tidy-OS-Professional/main/art/logo-256.png",
+      "website": "https://github.com/hardwaremack-prog/Tidy-OS-Professional",
+      "url": "https://github.com/hardwaremack-prog/Tidy-OS-Professional/releases/download/v1.0/Tidy-OS-Professional-1.0.img.xz",
+      "extract_size": 7809794048,
+      "extract_sha256": "e6372922de30916916bce318b986ba8133ef80073eab97bf19ae05aa5c7aae5d",
+      "image_download_size": 1817394424,
+      "image_download_sha256": "357b0cc5f177101803f593b93abc0be955e63f1a2ce5a4e357ba947a8ef756db",
+      "release_date": "2026-12-17",
+      "init_format": "none",
+      "architecture": "armv8",
+      "devices": [
+        "pi5-64bit",
+        "pi4-64bit"
+      ]
+    }
+  ]
+}

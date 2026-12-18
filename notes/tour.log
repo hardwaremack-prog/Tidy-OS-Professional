@@ -1,0 +1,76 @@
+rootfs: 178839/443520 files (0.1% non-contiguous), 1383804/1773568 blocks
+
+/home/runner/work/Tidy-OS-Professional/Tidy-OS-Professional/work/t/usr/lib/python3/dist-packages/qrcode/__init__.py
+/home/runner/work/Tidy-OS-Professional/Tidy-OS-Professional/work/t/usr/sbin/dnsmasq
+no linux-modules-extra-7.0.0-1020-azure
+lo
+wlan0
+DEVICE  TYPE      STATE                   CONNECTION 
+lo      loopback  connected (externally)  lo         
+wlan0   wifi      unavailable             --         
+PHONE: the Pi made Tidy-Setup-972
+Successfully initialized wpa_supplicant
+rfkill: Cannot get wiphy information
+Connected to 02:00:00:00:00:00 (on wlan1)
+	SSID: Tidy-Setup-972
+	freq: 2437.0
+udhcpc: broadcasting select for 10.42.0.126, server 10.42.0.1
+udhcpc: lease of 10.42.0.126 obtained from 10.42.0.1, lease time 3600
+PHONE: got address 10.42.0.126, DNS 10.42.0.1
+wlan1            UP             10.42.0.126/24 
+PHONE: the iPhone's check is sent to http://10.42.0.1/
+PHONE: captive.apple.com is 10.42.0.1
+PHONE: setup opened, 104 apps
+PHONE OK
+{"ok": true}
+connection.id:My Home
+802-11-wireless.ssid:My Home
+802-11-wireless-security.psk:pass word 1
+without the code: 403
+{"ok": true}lo
+My Home
+shortcut already there: ['<keybind key="C-A-b"']
+95:      <keybind key="C-A-b"><action name="Execute" command="/usr/bin/python3 /usr/lib/tidyos/bluetooth/pair.py --pair"/></keybind>
+128:      <windowRule title="Bluetooth*pair*" matchOnce="no"><action name="ToggleAlwaysOnTop"/><action name="Raise"/><action name="Focus"/></windowRule>
+labwc 0.20.2 (+xwayland +nls +rsvg +libsfdo) wlroots-0.20.2
+## setup-welcome
+Gdk-Message: 06:12:02.840: Error reading events from display: Broken pipe
+Exiting cleanly
+Gdk-Message: 06:12:02.840: Error reading events from display: Broken pipe
+A connection to the bus can't be made
+A connection to the bus can't be made
+## setup-bluetooth
+Gdk-Message: 06:13:22.964: Lost connection to Wayland compositor.
+X connection to :0 broken (explicit kill or server shutdown).
+X connection to :0 broken (explicit kill or server shutdown).
+A connection to the bus can't be made
+A connection to the bus can't be made
+root show
+root power on
+root pairable on
+root show
+rpi-first-boot-wizard show
+rpi-first-boot-wizard --timeout 10 scan on
+rpi-first-boot-wizard devices
+rpi-first-boot-wizard devices Paired
+rpi-first-boot-wizard paired-devices
+## setup-bluetooth-paired
+Gdk-Message: 06:14:53.080: Error reading events from display: Broken pipe
+X connection to :0 broken (explicit kill or server shutdown).
+X connection to :0 broken (explicit kill or server shutdown).
+A connection to the bus can't be made
+A connection to the bus can't be made
+stdin: agent KeyboardDisplay
+stdin: default-agent
+stdin: power on
+stdin: pairable on
+stdin: pair D4:5E:EC:10:20:30
+stdin: trust D4:5E:EC:10:20:30
+stdin: connect D4:5E:EC:10:20:30
+stdin: quit
+## setup-phone
+Gdk-Message: 06:16:18.187: Error reading events from display: Broken pipe
+Gdk-Message: 06:16:18.187: Error reading events from display: Broken pipe
+A connection to the bus can't be made
+A connection to the bus can't be made
+/usr/lib/tidyos/setup.sh: line 14:  2910 Aborted                 (core dumped) chromium --kiosk --app="$url" --user-data-dir=/tmp/tidy-setup-browser --no-first-run --no-default-browser-check --password-store=basic --disable-translate --disable-features=Translate --noerrdialogs $more >> /tmp/tidy-setup-browser.log 2>&1
