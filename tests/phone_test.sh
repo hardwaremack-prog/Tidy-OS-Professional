@@ -1,7 +1,7 @@
 #!/bin/bash
 # The Pi's temporary Wi-Fi with two simulated radios: one belongs to the running image (the Pi), one plays the phone.
 # phone_test.sh MACHINE SHOTS_DIR   (the image is already running as a container)
-M=$1; in_() { sudo systemd-run -q -M "$M" --wait --pipe /bin/bash -c "$1"; }
+M=$1; in_() { sudo systemd-run -q -M "$M" --wait --pipe /bin/bash -s <<<"$1"; }
 for p in "linux-modules-extra-$(uname -r)" iw wpasupplicant udhcpc dnsutils; do sudo apt-get install -y "$p" >/dev/null 2>&1 || echo "no $p"; done
 sudo modprobe mac80211_hwsim radios=2 || { echo "PHONE: no simulated radios on this computer"; exit 0; }
 sudo rfkill unblock all 2>/dev/null; pid=$(sudo machinectl show "$M" -p Leader --value)

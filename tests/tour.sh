@@ -23,7 +23,7 @@ case "$*" in show) echo "Controller AA:BB:CC:00:11:22 (public)"; echo "	Powered:
 B
 chmod 755 /usr/local/bin/bluetoothctl; K='/opt/test/wtype -M ctrl -M alt -k b -m alt -m ctrl'
 fresh() { pkill -f tidyos/setup; pkill -u $W; sleep 2; rm -rf /run/tidy-setup /tmp/tidy-setup-browser; }
-fresh; shot $W setup-welcome 95 true; tail -5 /tmp/tidy-setup-browser.log /tmp/tidy-setup.log
+fresh; shot $W setup-welcome 95 true; cat /tmp/tidy-setup.log
 fresh; shot $W setup-bluetooth 75 "sleep 45; $K"; cat /tmp/fake-bt
 fresh; shot $W setup-bluetooth-paired 85 "sleep 45; $K; sleep 14; LD_LIBRARY_PATH=/opt/test /opt/test/xdotool key Down; sleep 1; LD_LIBRARY_PATH=/opt/test /opt/test/xdotool key Return"; tail -8 /tmp/fake-bt
 fresh; : > /etc/tidyos/test-inputs; shot $W setup-phone 80 true; cat /tmp/tidy-setup.log; fresh; printf "$KB" > /etc/tidyos/test-inputs
