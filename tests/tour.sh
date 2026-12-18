@@ -7,6 +7,7 @@ L="$(sudo losetup -Pf --show "$W/tidy.img")"; sudo e2fsck -fp "${L}p2"; sudo res
 sudo mount "${L}p2" "$T"; sudo mount "${L}p1" "$T/boot/firmware"; sudo rm -f "$T/etc/systemd/system/display-manager.service"
 sudo mkdir -p "$T/opt/test"; sudo cp tests/drive_setup.py "$T/opt/test/"
 ( cd /tmp && apt-get download wtype >/dev/null && dpkg-deb -x wtype_*.deb wt ) && sudo cp /tmp/wt/usr/bin/wtype "$T/opt/test/"      # presses keys
+( cd /tmp && apt-get download xdotool libxdo3 >/dev/null && for d in xdotool_*.deb libxdo3_*.deb; do dpkg-deb -x $d xt; done ) && sudo cp /tmp/xt/usr/bin/xdotool /tmp/xt/usr/lib/*/libxdo.so.3 "$T/opt/test/"
 if [ "${PATCH:-}" = 1 ]; then sudo cp -r overlay/. "$T/"; ls "$T/usr/sbin/dnsmasq" "$T/usr/lib/python3/dist-packages/qrcode/__init__.py"; sudo cp build/bluetooth.sh "$T/opt/test/"; fi                      # try changes without building a whole image
 { sed -n '/^mkdir -p \/opt\/dt/p;/^shot() {/,/^}/p' tests/in_image.sh; cat <<'X'
 KB='N: Name="Keyboard"\nB: KEY=1000000000007 ff9f207ac14057ff febeffdfffefffff fffffffffffffffe\n\n'; mkdir -p /etc/tidyos; printf "$KB" > /etc/tidyos/test-inputs
@@ -22,9 +23,9 @@ case "$*" in show) echo "Controller AA:BB:CC:00:11:22 (public)"; echo "	Powered:
 B
 chmod 755 /usr/local/bin/bluetoothctl; K='/opt/test/wtype -M ctrl -M alt -k b -m alt -m ctrl'
 fresh() { pkill -f tidyos/setup; pkill -u $W; sleep 2; rm -rf /run/tidy-setup /tmp/tidy-setup-browser; }
-shot $W setup-welcome 95 true
+fresh; shot $W setup-welcome 95 true; tail -5 /tmp/tidy-setup-browser.log /tmp/tidy-setup.log
 fresh; shot $W setup-bluetooth 75 "sleep 45; $K"; cat /tmp/fake-bt
-fresh; shot $W setup-bluetooth-paired 85 "sleep 45; $K; sleep 14; /opt/test/wtype -s 2500 -k Return -s 1500"; tail -8 /tmp/fake-bt
+fresh; shot $W setup-bluetooth-paired 85 "sleep 45; $K; sleep 14; LD_LIBRARY_PATH=/opt/test /opt/test/xdotool key Down; sleep 1; LD_LIBRARY_PATH=/opt/test /opt/test/xdotool key Return"; tail -8 /tmp/fake-bt
 fresh; : > /etc/tidyos/test-inputs; shot $W setup-phone 80 true; cat /tmp/tidy-setup.log; fresh; printf "$KB" > /etc/tidyos/test-inputs
 [ -e /opt/test/quick ] && exit 0
 RPI_PORTAL_DT=/opt/dt python3 /usr/lib/tidyos/setupd.py >/opt/test/setupd.log 2>&1 &
