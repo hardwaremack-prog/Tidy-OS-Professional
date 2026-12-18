@@ -10,6 +10,8 @@ PORTAL = SHARE / "portal"
 os.environ["RPI_PORTAL_OFFLINE"] = "1"
 sys.path.insert(0, str(PORTAL))
 import portal  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import phone  # noqa: E402
 INCLUDED = ["the-shelf", "tidy-oled", "tidy-suite"]
 TOKEN, JOB = secrets.token_urlsafe(18), None
 USER_RE, HOST_RE = re.compile(r"[a-z][a-z0-9_-]{0,30}\Z"), re.compile(r"[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\Z")
@@ -57,7 +59,7 @@ def state():
     items = [i for i in c["items"] if i["kind"] == "link" or i["repo"] in have]
     return {"board": b, "catalog": {"owner": c["owner"], "categories": c["categories"], "items": items}, "installed": {}, "profile": None,
             "tidy": True, "demo": False, "job": bool(JOB), "taskmgr": "", "included": [i for i in INCLUDED if i in c["by"]],
-            "setup": {"zones": zones(), "layouts": layouts(), "size": shutil.disk_usage("/").total // 10**9, "online": online(),
+            "setup": {"keyboard": phone.inputs()[0], "zones": zones(), "layouts": layouts(), "size": shutil.disk_usage("/").total // 10**9, "online": online(),
                       "locales": [["en_US.UTF-8", "English (United States)"], ["en_GB.UTF-8", "English (United Kingdom)"], ["en_CA.UTF-8", "English (Canada)"],
                                   ["en_AU.UTF-8", "English (Australia)"], ["es_ES.UTF-8", "Español (España)"], ["es_MX.UTF-8", "Español (México)"],
                                   ["fr_FR.UTF-8", "Français (France)"], ["fr_CA.UTF-8", "Français (Canada)"], ["de_DE.UTF-8", "Deutsch"],
@@ -69,6 +71,11 @@ def online():
 
 
 def wifi():
+    if phone.ST["on"]: return {"online": False, "later": True, "chosen": phone.ST["chosen"], "list": phone.NETS}
+    return {**scan_wifi(), "chosen": phone.ST["chosen"]}
+
+
+def scan_wifi():
     out("rfkill", "unblock", "wifi")
     out("nmcli", "radio", "wifi", "on")
     best = {}
@@ -83,6 +90,7 @@ def wifi():
 
 def join_wifi(d):
     ssid, pw = str(d["ssid"]), str(d.get("password") or "")
+    if phone.ST["on"]: return phone.keep_wifi(ssid, pw)
     if d.get("country"):
         out("raspi-config", "nonint", "do_wifi_country", re.sub(r"[^A-Z]", "", str(d["country"]))[:2] or "US")
     cmd = ["nmcli", "--wait", "40", "--ask", "dev", "wifi", "connect", ssid]          # --ask keeps the password out of the process list
@@ -256,9 +264,11 @@ class H(BaseHTTPRequestHandler):
             self.send_header(k, v)
         self.end_headers(); self.wfile.write(body)
 
+    hosts = ()
+
     def allowed(self):
         port = self.server.server_port
-        return self.headers.get("Host", "") in (f"127.0.0.1:{port}", f"localhost:{port}") and hmac.compare_digest(self.headers.get("X-Token", "").encode(), TOKEN.encode())
+        return self.headers.get("Host", "") in (self.hosts or (f"127.0.0.1:{port}", f"localhost:{port}")) and hmac.compare_digest(self.headers.get("X-Token", "").encode(), TOKEN.encode())
 
     def do_GET(self):
         u = urllib.parse.urlparse(self.path)
@@ -266,6 +276,10 @@ class H(BaseHTTPRequestHandler):
             if not self.allowed(): return self.send(403, {"error": "no"})
             if u.path == "/api/state": return self.send(200, state())
             if u.path == "/api/wifi": return self.send(200, wifi())
+            if u.path == "/api/phone": return self.send(200, phone_view())
+            if u.path == "/api/bt":
+                if not phone.bt_on(): return self.send(400, {"error": "Bluetooth didn’t turn on."})
+                return self.send(200, phone.bt_find(10))
             if u.path == "/api/drives": return self.send(200, drives())
             if u.path == "/api/job":
                 q = urllib.parse.parse_qs(u.query).get("since", ["0"])[0]
@@ -294,6 +308,9 @@ class H(BaseHTTPRequestHandler):
                 threading.Thread(target=j.run, daemon=True).start()
             elif self.path == "/api/check": check_person(d)
             elif self.path == "/api/wifi": join_wifi(d)
+            elif self.path == "/api/bt": phone.bt_pair(str(d.get("mac")), str(d.get("name") or "It")[:60])
+            elif self.path == "/api/phone" and not self.hosts:
+                threading.Thread(target=phone.start, args=(nets, serve_phone), daemon=True).start() if d.get("on") else phone.stop()
             elif self.path == "/api/stop": pass
             elif self.path in ("/api/reboot", "/api/poweroff"):
                 if busy: raise RuntimeError("Wait until it's finished.")
@@ -311,12 +328,57 @@ class H(BaseHTTPRequestHandler):
             self.send(400, {"error": str(e)})
 
 
+class Phone(H):
+    """The same pages for the phone, on the Pi's own temporary Wi-Fi only."""
+    hosts = (phone.ADDR, f"{phone.ADDR}:{phone.PORT}")
+
+    def do_GET(self):
+        if self.headers.get("Host", "") not in self.hosts or self.path == "/start":   # the phone checking for internet: show it setup instead
+            self.send_response(302)
+            for k, v in (("Location", phone_url()), ("Content-Length", "0"), ("Cache-Control", "no-store")): self.send_header(k, v)
+            return self.end_headers()
+        if self.path == "/api/state" and self.allowed(): phone.ST["seen"] = True
+        H.do_GET(self)
+
+
+def phone_url():
+    return f"http://{phone.ADDR}" + ("" if phone.PORT == 80 else f":{phone.PORT}") + f"/#{TOKEN}"
+
+
+def serve_phone():
+    if not getattr(serve_phone, "srv", None):
+        serve_phone.srv = ThreadingHTTPServer((phone.ADDR, phone.PORT), Phone)
+        threading.Thread(target=serve_phone.srv.serve_forever, daemon=True).start()
+
+
+def nets():
+    return scan_wifi()["list"]
+
+
+def phone_view():
+    st = phone.ST; kb, ms = phone.inputs()
+    v = {k: st[k] for k in ("on", "busy", "error", "seen", "bt", "code", "ssid", "password")}
+    v.update(keyboard=kb, mouse=ms, job=bool(JOB))
+    if st["on"]: v.update(join=phone.qr(f"WIFI:T:WPA;S:{st['ssid']};P:{st['password']};;"), open=phone.qr(phone_url()))
+    return v
+
+
+def no_keyboard():
+    """Nothing to type on: get the phone way ready, and look for a Bluetooth keyboard or mouse."""
+    time.sleep(3)
+    if phone.inputs()[0]: return
+    phone.start(nets, serve_phone)
+    phone.bt_auto()
+
+
 def main():
     RUN.mkdir(mode=0o755, exist_ok=True)
+    phone.DNS.unlink(missing_ok=True)
     srv = ThreadingHTTPServer(("127.0.0.1", 8455), H)
     f = RUN / "url"; f.write_text(f"http://127.0.0.1:{srv.server_port}/#{TOKEN}"); f.chmod(0o640)
     try: shutil.chown(f, group=int(os.environ.get("SUDO_GID", 0)))
     except (OSError, LookupError): pass
+    threading.Thread(target=no_keyboard, daemon=True).start()
     srv.serve_forever()
 
 

@@ -22,7 +22,9 @@ jobs:
         run: bash tests/boot_test.sh 2>&1 | tee boot.log
       - name: Pack it
         run: |
-          f="Tidy-OS-Professional-${{ inputs.version || '1.0' }}.img.xz"; xz -T0 -6 -c work/tidy.img > "out/$f"; rm work/tidy.img
+          f="Tidy-OS-Professional-${{ inputs.version || '1.0' }}.img.xz"; xz -T0 -6 -c work/tidy.img > "out/$f"
+          python3 tools/make_list.py "${{ inputs.version || '1.0' }}" work/tidy.img "out/$f" /tmp/tidyos.json; rm work/tidy.img
+          cp docs/release.md /tmp/release.md
           (cd out; sha256sum "$f" > "$f.sha256"; ls -l | tee ../size.log)
       - name: Save the notes
         if: always()
@@ -36,4 +38,9 @@ jobs:
       - name: Release
         if: inputs.release == true
         env: {GH_TOKEN: "${{ github.token }}"}
-        run: gh release create "v${{ inputs.version }}" out/* --title "Tidy OS Professional ${{ inputs.version }}" --notes-file docs/release.md
+        run: |
+          cp /tmp/tidyos.json out/Tidy-OS-Professional.rpi-imager-manifest
+          gh release create "v${{ inputs.version }}" out/* --title "Tidy OS Professional ${{ inputs.version }}" --notes-file /tmp/release.md
+          # the install link reads this file, so from here on it installs this version
+          git fetch -q origin main; git worktree add -q /tmp/m FETCH_HEAD; cd /tmp/m; mkdir -p site; cp /tmp/tidyos.json site/tidyos.json
+          git add site/tidyos.json; git commit -qm "Install link: version ${{ inputs.version }}"; git push -q origin HEAD:main

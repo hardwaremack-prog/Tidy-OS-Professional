@@ -16,6 +16,10 @@ k = '    <keybind key="C-A-b"><action name="Execute" command="/usr/bin/python3 /
 i = s.rfind("</keyboard>")
 if i >= 0: s = s[:i] + k + "  " + s[i:]
 else: s, n = re.subn(r"(</(?:labwc_config|openbox_config)>\s*)$", lambda m: "  <keyboard>\n    <default />\n" + k + "  </keyboard>\n" + m[1], s); assert n == 1
+# Setup fills the whole screen, so this window has to be told to come out on top
+rule = '    <windowRule title="Bluetooth*pair*" matchOnce="no"><action name="ToggleAlwaysOnTop"/><action name="Raise"/><action name="Focus"/></windowRule>\n'
+if "</windowRules>" in s: s = s.replace("</windowRules>", rule + "  </windowRules>", 1)
+else: s, n = re.subn(r"(</(?:labwc_config|openbox_config)>\s*)$", lambda m: "  <windowRules>\n" + rule + "  </windowRules>\n" + m[1], s); assert n == 1
 import xml.dom.minidom as x; x.parseString(s.encode()); open(p, "w", encoding="utf-8").write(s)
 P
-grep -n -A1 -B3 'bluetooth/pair' /etc/xdg/labwc/rc.xml
+grep -n 'bluetooth/pair\|Bluetooth\*' /etc/xdg/labwc/rc.xml; labwc --version || true

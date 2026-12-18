@@ -14,7 +14,7 @@ jobs:
           set -e; mkdir -p dl work; gh release download -p '*.img.xz*' -D dl; (cd dl; sha256sum -c *.sha256)
           v=$(gh release view --json tagName -q .tagName); export RELEASE_DATE=$(gh release view --json publishedAt -q '.publishedAt[:10]')
           xz -dT0 -c dl/*.img.xz > work/tidy.img; python3 tools/make_list.py "${v#v}" work/tidy.img dl/*.img.xz tidyos.json; rm -r dl
-      - env: {PATCH: "${{ github.event_name == 'push' && '1' || '' }}"}
+      - env: {QUICK: "${{ github.event_name == 'push' && '1' || '' }}", PATCH: "${{ github.event_name == 'push' && '1' || '' }}"}
         run: bash tests/tour.sh 2>&1 | tee tour.log
       - if: always()
         run: |

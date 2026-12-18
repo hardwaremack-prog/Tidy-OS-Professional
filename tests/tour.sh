@@ -7,8 +7,9 @@ L="$(sudo losetup -Pf --show "$W/tidy.img")"; sudo e2fsck -fp "${L}p2"; sudo res
 sudo mount "${L}p2" "$T"; sudo mount "${L}p1" "$T/boot/firmware"; sudo rm -f "$T/etc/systemd/system/display-manager.service"
 sudo mkdir -p "$T/opt/test"; sudo cp tests/drive_setup.py "$T/opt/test/"
 ( cd /tmp && apt-get download wtype >/dev/null && dpkg-deb -x wtype_*.deb wt ) && sudo cp /tmp/wt/usr/bin/wtype "$T/opt/test/"      # presses keys
-if [ "${PATCH:-}" = 1 ]; then sudo cp -r overlay/. "$T/"; sudo cp build/bluetooth.sh "$T/opt/test/"; fi                      # try changes without building a whole image
+if [ "${PATCH:-}" = 1 ]; then sudo cp -r overlay/. "$T/"; ls "$T/usr/sbin/dnsmasq" "$T/usr/lib/python3/dist-packages/qrcode/__init__.py"; sudo cp build/bluetooth.sh "$T/opt/test/"; fi                      # try changes without building a whole image
 { sed -n '/^mkdir -p \/opt\/dt/p;/^shot() {/,/^}/p' tests/in_image.sh; cat <<'X'
+KB='N: Name="Keyboard"\nB: KEY=1000000000007 ff9f207ac14057ff febeffdfffefffff fffffffffffffffe\n\n'; mkdir -p /etc/tidyos; printf "$KB" > /etc/tidyos/test-inputs
 W=rpi-first-boot-wizard; chmod 755 /opt/test; [ -f /opt/test/bluetooth.sh ] && bash /opt/test/bluetooth.sh
 mkdir -p /etc/chromium.d; echo 'export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --no-sandbox --test-type --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist"' > /etc/chromium.d/zz-test
 cat > /usr/local/bin/bluetoothctl <<'B'
@@ -20,10 +21,12 @@ case "$*" in show) echo "Controller AA:BB:CC:00:11:22 (public)"; echo "	Powered:
  "") while read -r l; do echo "stdin: $l" >> $L; case "$l" in pair*) touch /tmp/fake-paired; echo "Pairing successful";; trust*) echo "trust succeeded";; connect*) echo "Connection successful";; quit|exit) exit;; esac; done;; *) echo "Changing power on succeeded";; esac
 B
 chmod 755 /usr/local/bin/bluetoothctl; K='/opt/test/wtype -M ctrl -M alt -k b -m alt -m ctrl'
+fresh() { pkill -f tidyos/setup; pkill -u $W; sleep 2; rm -rf /run/tidy-setup /tmp/tidy-setup-browser; }
 shot $W setup-welcome 60 true
-rm -rf /run/tidy-setup; pkill -f setupd.py; shot $W setup-bluetooth 75 "sleep 45; $K"; cat /tmp/fake-bt
-rm -rf /run/tidy-setup; pkill -f setupd.py; shot $W setup-bluetooth-paired 85 "sleep 45; $K; sleep 14; /opt/test/wtype -k Return"; tail -8 /tmp/fake-bt
-pkill -f setupd.py; rm -rf /run/tidy-setup
+fresh; shot $W setup-bluetooth 75 "sleep 45; $K"; cat /tmp/fake-bt
+fresh; shot $W setup-bluetooth-paired 85 "sleep 45; $K; sleep 14; /opt/test/wtype -k Return"; tail -8 /tmp/fake-bt
+fresh; : > /etc/tidyos/test-inputs; shot $W setup-phone 80 true; cat /tmp/tidy-setup.log; fresh; printf "$KB" > /etc/tidyos/test-inputs
+[ -e /opt/test/quick ] && exit 0
 RPI_PORTAL_DT=/opt/dt python3 /usr/lib/tidyos/setupd.py >/opt/test/setupd.log 2>&1 &
 for _ in $(seq 40); do [ -s /run/tidy-setup/url ] && break; sleep .5; done
 python3 /opt/test/drive_setup.py | tail -1; pkill -f setupd.py; /usr/lib/tidyos/cleanup.sh
@@ -45,5 +48,7 @@ X
 } | sudo tee "$T/opt/test/tour.sh" >/dev/null
 sudo systemd-nspawn -q -D "$T" --machine=tidy --private-network --boot >nspawn.log 2>&1 &
 for _ in $(seq 90); do sudo systemd-run -q -M tidy --wait --pipe /bin/true 2>/dev/null && break; sleep 2; done
+[ "${QUICK:-}" = 1 ] && sudo touch "$T/opt/test/quick"
+bash tests/phone_test.sh tidy
 sudo systemd-run -q -M tidy --wait --pipe /bin/bash /opt/test/tour.sh
 sudo cp "$T"/opt/test/*.png shots/; sudo chown -R "$USER" shots; sudo machinectl terminate tidy; true
