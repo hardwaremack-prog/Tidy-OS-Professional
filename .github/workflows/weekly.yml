@@ -1,0 +1,12 @@
+# GitHub only runs schedules from the default branch, which is this one. The real work is build.yml on main.
+name: Weekly card image check
+on:
+  schedule: [{cron: "23 8 * * 0"}]
+  workflow_dispatch: {}
+permissions: {actions: write}
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    steps:
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run build.yml -R "$GITHUB_REPOSITORY" --ref main -f auto=true
