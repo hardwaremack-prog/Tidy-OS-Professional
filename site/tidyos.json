@@ -1,6 +1,6 @@
 {
   "imager": {
-    "default_os": "Tidy OS Professional 1.2.1",
+    "default_os": "Tidy OS Professional 1.2.2",
     "devices": [
       {
         "name": "Raspberry Pi 5, 500 or 500+",
@@ -26,15 +26,15 @@
   },
   "os_list": [
     {
-      "name": "Tidy OS Professional 1.2.1",
+      "name": "Tidy OS Professional 1.2.2",
       "description": "Raspberry Pi OS with the Tidy desktop and every game and app on the card",
       "icon": "https://raw.githubusercontent.com/hardwaremack-prog/Tidy-OS-Professional/main/art/logo-256.png",
       "website": "https://github.com/hardwaremack-prog/Tidy-OS-Professional",
-      "url": "https://github.com/hardwaremack-prog/Tidy-OS-Professional/releases/download/v1.2.1/Tidy-OS-Professional-1.2.1.img.xz",
-      "extract_size": 7813394432,
-      "extract_sha256": "9125d999646ca39dd3829c306e0bf249e469c8663915a1a9d7129661ac830dbe",
-      "image_download_size": 1847582576,
-      "image_download_sha256": "160169bb0df08c8f3badfca3e244425deafb8cd2b30c88f205ed9867433c2b6f",
+      "url": "https://github.com/hardwaremack-prog/Tidy-OS-Professional/releases/download/v1.2.2/Tidy-OS-Professional-1.2.2.img.xz",
+      "extract_size": 7814791168,
+      "extract_sha256": "54d2615ab3250e8b30be3068e81e04b7ab8e66e8782b8e433c1164cfa2137846",
+      "image_download_size": 1849416568,
+      "image_download_sha256": "b5181685d3ba87bd76b70fd912d8162812ff78bb908c089d41ea83ae83232edc",
       "release_date": "2026-12-19",
       "init_format": "none",
       "architecture": "armv8",

@@ -1,4 +1,10 @@
 {
+ "base": "2026-12-18-raspios-trixie-arm64",
+ "own": [
+  "2e2575cbdd6a05a71ab743e429b1279585281f12",
+  "7df7c5b7c33e3eed3a1e8f3cd2f0af8cee83d081",
+  "13e479a924e0093a54b21bbdfe407f2096949008"
+ ],
  "items": [
   "3d-prints",
   "afs-dispatch",
@@ -101,6 +107,7 @@
   "tidy-pro-plus",
   "tidy-suite",
   "tidyos",
+  "unreal-tournament",
   "vnc-turbo",
   "weather",
   "what-can-you-do",
@@ -112,7 +119,7 @@
  "apps": {
   "68k-mac-museum": "0e7615e875cf483ebe6b9210dae960dda63f03d1",
   "Airborne": "107f97319052e95d09e80eb2d25e66647ac31253",
-  "Engine-Dyno-3D": "55a164ab3dfaff99f10455fffe4da9b284baf1ea",
+  "Engine-Dyno-3D": "96c6290c8c0482146a6d57460f4458f359135ce6",
   "Frogger": "741e9cb42e58a94454ab55d651d2650822c23d27",
   "Heltec-FT8": "a6cb617b9809303ae8210cdac70d546b16244933",
   "Heltec-Meshtastic-Tap": "482a7c250e644ddd526f9436abec2a71a442e9e9",
@@ -130,7 +137,7 @@
   "Pi-Startup": "db5758681d69600b8ebb332bf277216906761f00",
   "Pi-Task-Manager-HotSpot": "e0dcdcd293a6385b77db3a959fcf3cdd025d6c97",
   "PiMesh": "2a459a1578cd49bf7266ca7d0dc1a0b0554699b9",
-  "RPi-Installer-Portal": "fa63874d150187e7de6700986adb5b3da3e0d99b",
+  "RPi-Installer-Portal": "8867558063511ec6a4046707c5fb8395d7cdaff9",
   "Remote-PI-HTML5": "bd2188fa076ac64b6074742632856ccd055d3b87",
   "Sammy-the-Snake-3D": "09c18f185a1f3d458a8745bbe9c3602e7ad87c14",
   "StuntCopter": "4115d7da4318c28421113699523161f8a289abf7",
@@ -162,7 +169,7 @@
   "last-pantry": "cbe60aa02fcf41e3ebc8139669dcfbc57bb9474e",
   "latch": "19694ff353d3b238d4dbd0741d316aeb71d3ea01",
   "liked-songs-midi-jukebox": "14e5f1e97d3b34c6d4ca2874db28506b3e717635",
-  "macbandit": "385c70a9c46e02a048d9c3e3a9b7ed4f7767270a",
+  "macbandit": "4a9c0d86cfb9487f3f130143bf4aeae4bf945827",
   "macbasic": "8ecaa8c92395460a299945db4cf4945c4cb11f6d",
   "matrix-rain": "ddd343c2a6b036e560a625bf56bbb54e5965246d",
   "meshmule": "88004fd06b08597a891950ab7a38d22847b639a1",
@@ -180,7 +187,7 @@
   "ponlab": "8f234c6a18aa60eb7c9aaab1f417b1833325cb7d",
   "raspberry-pi-launch-fixer": "3a9a5ad8b6b16eebad8d47d371affcc667d79e6e",
   "raspberry-pi-museum": "9c9678cbe7cd17c183fc6bb041a6cfe2c3030459",
-  "realm-wars": "77add02b4129d70de319e8e5f661d50048a1b981",
+  "realm-wars": "a46df803c621efe2d4e15e90b5648ec068f2c466",
   "rpi400-performance": "8c73d4ae3d0746c9066584764202ecfb8a1fe03e",
   "sim-fish": "5d12ecfa51fe0357bf96756db496eae995ab233b",
   "skid-scout": "2bd638c0dc675e72f4c4ab6999c467d603413506",
@@ -190,7 +197,7 @@
   "tessera-office": "5d4c457f1f63b4ccd3fae18a5556279095dca4f8",
   "the-shelf": "84ec65f30e825b94b3785ffaeed3be0a9fcf1e41",
   "tidy": "0211c703e0eb7f535695fd9f5265c5f45780a26e",
-  "tidy-oled-pi": "f7dbdc40617a64bb75116a7e843e80f012bd2bfd",
+  "tidy-oled-pi": "0185dfeb1982302bb682a490d76a254ad7443313",
   "tidy-suite": "9b32a4513b6a34948fb29aeadffbe3fc04537e6a",
   "weather-monitor": "42c7441ec80e20581bc8c0a673db8f4d4466cd57",
   "what-can-you-do-with-ai": "f5f745d76f95e69001f7711b57a2a620d2045761",
