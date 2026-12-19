@@ -120,6 +120,8 @@ It has run on **one real Pi so far**, from the 5 / 500 family. Every build goes 
 
 GitHub builds the image from this repository: push to the `build` branch, or run **Build Tidy OS** under Actions. Tick *release* to publish. It starts from the newest Raspberry Pi OS Desktop (64-bit).
 
+**It keeps itself current.** Every Sunday GitHub compares the newest card with your apps, the Installer Portal and Raspberry Pi OS. If anything changed, it builds the next version, runs the checks, and releases it only if they pass. The install link then points to it. `site/apps.json` lists what the newest card holds.
+
 | Folder | What's in it |
 |---|---|
 | `build/` | Makes the image |

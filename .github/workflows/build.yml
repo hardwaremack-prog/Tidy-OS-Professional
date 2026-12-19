@@ -1,18 +1,30 @@
 name: Build Tidy OS
 on:
-  workflow_dispatch: {inputs: {version: {description: "Version", default: "1.0"}, release: {description: "Put it on the Releases page", type: boolean, default: false}}}
+  workflow_dispatch: {inputs: {version: {description: "Version (empty: the next one)", default: ""}, release: {description: "Put it on the Releases page", type: boolean, default: false}, auto: {description: "Weekly check: only if something changed, and release it", type: boolean, default: false}}}
   push: {branches: [build]}
 permissions: {contents: write}
 concurrency: {group: build, cancel-in-progress: true}
 jobs:
+  check:                                             # is there anything new to put on the card?
+    runs-on: ubuntu-latest
+    outputs: {go: "${{ steps.c.outputs.go }}", version: "${{ inputs.version || steps.c.outputs.version }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: |
+          git clone -q --depth 1 https://github.com/hardwaremack-prog/RPi-Installer-Portal /tmp/portal
+          python3 tools/changes.py check /tmp/portal | tee -a "$GITHUB_OUTPUT"
   image:
+    needs: check
+    if: inputs.auto != true || needs.check.outputs.go == 'true'
+    env: {VERSION: "${{ needs.check.outputs.version }}"}
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y systemd-container rsync dosfstools parted fdisk psmisc qemu-system-arm qemu-utils socat imagemagick >/dev/null
       - name: Build the image
-        run: set -o pipefail; VERSION="${{ inputs.version || '1.0' }}" bash build/build.sh 2>&1 | tee build.log
+        run: set -o pipefail; bash build/build.sh 2>&1 | tee build.log
       - name: Test it
         run: |
           set -o pipefail; bash tests/image_test.sh 2>&1 | tee test.log; grep -q 'CLONE ok' test.log && grep -q 'failed: 0$' test.log && grep -q 'TidyOS Pro: 200' test.log && grep -q 'setup user is gone' test.log && test -s shots/setup-welcome.png
@@ -22,9 +34,9 @@ jobs:
         run: bash tests/boot_test.sh 2>&1 | tee boot.log
       - name: Pack it
         run: |
-          f="Tidy-OS-Professional-${{ inputs.version || '1.0' }}.img.xz"; xz -T0 -6 -c work/tidy.img > "out/$f"
-          python3 tools/make_list.py "${{ inputs.version || '1.0' }}" work/tidy.img "out/$f" /tmp/tidyos.json; rm work/tidy.img
-          cp docs/release.md /tmp/release.md
+          f="Tidy-OS-Professional-$VERSION.img.xz"; xz -T0 -6 -c work/tidy.img > "out/$f"
+          python3 tools/make_list.py "$VERSION" work/tidy.img "out/$f" /tmp/tidyos.json; rm work/tidy.img
+          python3 tools/changes.py notes work/portal site/apps.json work/apps.json "$VERSION" | tee /tmp/release.md; cp work/apps.json /tmp/apps.json
           (cd out; sha256sum "$f" > "$f.sha256"; ls -l | tee ../size.log)
       - name: Save the notes
         if: always()
@@ -36,11 +48,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with: {name: image, path: out/, compression-level: 0, retention-days: 5}
       - name: Release
-        if: inputs.release == true
+        if: inputs.release == true || inputs.auto == true
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           cp /tmp/tidyos.json out/Tidy-OS-Professional.rpi-imager-manifest
-          gh release create "v${{ inputs.version }}" out/* --title "Tidy OS Professional ${{ inputs.version }}" --notes-file /tmp/release.md
+          gh release create "v$VERSION" out/* --title "Tidy OS Professional $VERSION" --notes-file /tmp/release.md
           # the install link reads this file, so from here on it installs this version
-          git fetch -q origin main; git worktree add -q /tmp/m FETCH_HEAD; cd /tmp/m; mkdir -p site; cp /tmp/tidyos.json site/tidyos.json
-          git add site/tidyos.json; git commit -qm "Install link: version ${{ inputs.version }}"; git push -q origin HEAD:main
+          git fetch -q origin main; git worktree add -q /tmp/m FETCH_HEAD; cd /tmp/m; mkdir -p site; cp /tmp/tidyos.json /tmp/apps.json site/
+          git add site/tidyos.json site/apps.json; git commit -qm "Install link: version $VERSION"; git push -q origin HEAD:main

@@ -18,6 +18,7 @@ for m in dev dev/pts proc sys; do sudo mount --bind /$m "$R/$m"; done
 step "Apps"
 git clone -q --depth 1 https://github.com/hardwaremack-prog/RPi-Installer-Portal "$W/portal"; psha="$(git -C "$W/portal" rev-parse HEAD)"
 sudo python3 build/bundle.py "$W/portal" "$R/usr/share/tidyos/bundle"
+BASE="$base" python3 tools/changes.py stamp "$W/portal" "$R/usr/share/tidyos/bundle/shas.json" "$W/apps.json"
 sudo mkdir -p "$R/usr/share/tidyos/portal"; (cd "$W/portal"; tar c --exclude=.git --exclude=screenshots --exclude=tests .) | sudo tar x --no-same-owner -C "$R/usr/share/tidyos/portal"
 printf '{"sha": "%s", "files": []}' "$psha" | sudo tee "$R/usr/share/tidyos/portal/.installed" >/dev/null
 sudo cp -r --no-preserve=ownership overlay/. "$R/"; [ -d "$W/extra" ] && sudo cp -r --no-preserve=ownership "$W/extra/." "$R/"
@@ -25,7 +26,7 @@ sudo chown -R root:root "$R/usr/lib/tidyos" "$R/usr/share/tidyos"; sudo chmod 75
 step "Tidy OS"
 PRO=f3335c1ffbfdcb11c5c8b9bdb5affcc79a44c884      # the TidyOS Pro (3.6.25) these Pi changes were made for
 git init -q "$W/pro"; git -C "$W/pro" fetch -q --depth 1 https://github.com/hardwaremack-prog/Tidy-Pro-Plus "$PRO"; git -C "$W/pro" checkout -q FETCH_HEAD
-sudo mkdir -p "$R/tmp/build/Tidy-Pro-Plus"; sudo cp -r build/packages.txt build/bluetooth.sh tidyos-pro "$R/tmp/build/"; sudo cp -r "$W/pro/source" "$W/pro/libraries" "$R/tmp/build/Tidy-Pro-Plus/"
+sudo mkdir -p "$R/tmp/build/Tidy-Pro-Plus"; sudo cp -r build/packages.txt build/bluetooth.sh tidyos-pro "$R/tmp/build/"; python3 tools/changes.py packages "$W/portal" | sudo tee -a "$R/tmp/build/packages.txt" >/dev/null; sudo cp -r "$W/pro/source" "$W/pro/libraries" "$R/tmp/build/Tidy-Pro-Plus/"
  sudo cp build/chroot.sh "$R/tmp/chroot.sh"
 sudo mv "$R/etc/resolv.conf" "$R/etc/resolv.conf.keep" 2>/dev/null || true; sudo cp -L /etc/resolv.conf "$R/etc/resolv.conf"
 sudo chroot "$R" /bin/bash /tmp/chroot.sh "$VER" "$base"
