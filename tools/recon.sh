@@ -21,7 +21,7 @@ python3 ~/.local/bin/clock-settings.py --set '%H:%M:%S'; sleep 2; shot bar-24h-s
 python3 ~/.local/bin/clock-settings.py --set '%-I:%M %p'; sleep 2; shot bar-12h
 at 1225 20 right; shot clock-rightclick; at 1150 59; sleep 2; shot clock-prefs
 bash ~/apps/tidy-files/install.sh; cat ~/.config/labwc/environment
-labwc --exit; sleep 2; pkill -x wf-panel-pi; sleep 1
+pkill -x wf-panel-pi; sleep 1; pkill -x labwc; sleep 3; pgrep -a labwc; rm -f $XDG_RUNTIME_DIR/wayland-0*; ls $XDG_RUNTIME_DIR
 echo 'pcmanfm ~/Documents >/tmp/pc.log 2>&1 &' > ~/.config/labwc/autostart
 env -u WAYLAND_DISPLAY labwc -m >/tmp/labwc2.log 2>&1 & sleep 10; export WAYLAND_DISPLAY=$(ls $XDG_RUNTIME_DIR | grep -m1 '^wayland-[0-9]$'); P=$(pgrep -x pcmanfm)
 shot files; at 481 201; sleep 1; shot list
