@@ -1,13 +1,35 @@
 #!/usr/bin/env python3
-"""tidy-checks on | off   -   check boxes in the Raspberry Pi file manager's detailed list. Takes effect when it next starts."""
+"""tidy-checks on | off   -   check boxes in the Raspberry Pi file manager's detailed list. Takes effect after a restart."""
 import re, sys
 from pathlib import Path
 LIB = Path.home() / ".local/lib/tidy/libtidy-checks.so"
-INI = Path.home() / ".config/gtk-3.0/settings.ini"
+ENV = Path.home() / ".config/labwc/environment"         # the Pi's own desktop (Wayland)
+INI = Path.home() / ".config/gtk-3.0/settings.ini"      # the older X11 desktop
 
 
-def change(text, on):
-    """settings.ini with our module in gtk-modules or taken out. Everything else stays."""
+def mods(value, on):
+    keep = [m for m in value.strip().strip('"').split(":") if m and not m.endswith("libtidy-checks.so")]
+    return ":".join(keep + ([str(LIB)] if on else []))
+
+
+def change_env(text, on):
+    """labwc's environment file with our module in GTK3_MODULES, or taken out. Everything else stays."""
+    out, done = [], False
+    for ln in text.splitlines():
+        if ln.startswith("GTK3_MODULES="):
+            m = mods(ln.split("=", 1)[1], on)
+            if m and not done:
+                out.append("GTK3_MODULES=" + m)
+            done = True
+            continue
+        out.append(ln)
+    if on and not done:
+        out.append(f"GTK3_MODULES={LIB}")
+    return "\n".join(out) + "\n" if out else ""
+
+
+def change_ini(text, on):
+    """The same for settings.ini."""
     out, sec, done = [], None, False
     for ln in text.splitlines():
         s = ln.strip()
@@ -16,10 +38,9 @@ def change(text, on):
                 out.append(f"gtk-modules={LIB}"); done = True
             sec = s[1:-1]
         elif sec == "Settings" and re.match(r"gtk-modules\s*=", s):
-            mods = [m for m in s.split("=", 1)[1].strip().split(":") if m and not m.endswith("libtidy-checks.so")]
-            mods += [str(LIB)] if on else []
-            if mods and not done:
-                out.append("gtk-modules=" + ":".join(mods))
+            m = mods(s.split("=", 1)[1], on)
+            if m and not done:
+                out.append("gtk-modules=" + m)
             done = True
             continue
         out.append(ln)
@@ -35,8 +56,9 @@ if __name__ == "__main__":
     on = sys.argv[1] == "on"
     if on and not LIB.exists():
         sys.exit("The check boxes aren't installed on this Pi.")
-    old = INI.read_text() if INI.exists() else ""
-    new = change(old, on)
-    if new != old:
-        INI.parent.mkdir(parents=True, exist_ok=True); INI.write_text(new)
+    for path, change in ((ENV, change_env), (INI, change_ini)):
+        old = path.read_text() if path.exists() else ""
+        new = change(old, on)
+        if new != old:
+            path.parent.mkdir(parents=True, exist_ok=True); path.write_text(new)
     print(f"Check boxes in the file manager: {sys.argv[1]}. Restart the Pi to see the change.")

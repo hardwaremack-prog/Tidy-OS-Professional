@@ -6,6 +6,8 @@ apt-get install -y -qq wf-panel-pi wfplug-clock pcmanfm labwc grim wtype wlrctl 
 gcc -shared -fPIC -O2 -s -Wall -o /w/apps/tidy-files/libtidy-checks.so /w/apps/tidy-files/tidy-checks.c $(pkg-config --cflags --libs gtk+-3.0) && cp /w/apps/tidy-files/libtidy-checks.so $O/
 objdump -T /w/apps/tidy-files/libtidy-checks.so | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1
 useradd -m pi; mkdir -p /run/user/1000 /home/pi/Documents /home/pi/Desktop; chown 1000 /run/user/1000; touch /home/pi/Documents/{a,b,c,d,e}.txt; cp -r /w/apps /home/pi/; chown -R 1000:1000 /home/pi; chmod 777 $O
+cd /tmp; for p in rpd-wayland-core raspberrypi-ui-mods rpd-common pi-greeter labwc-pi; do apt-get download -qq $p 2>/dev/null; done; for d in *.deb; do mkdir -p x/$d; dpkg -x $d x/$d; done
+echo "== how the Pi starts it"; grep -rlI "labwc" x | head -20; for f in $(find x -name 'labwc-pi' -o -path '*labwc/environment' -o -path '*labwc/autostart' -o -name pcmanfm-pi); do echo "-- $f"; head -40 $f; done
 cat > /tmp/live.sh <<'L'
 export XDG_RUNTIME_DIR=/run/user/1000 WLR_BACKENDS=headless WLR_RENDERER=pixman WLR_LIBINPUT_NO_DEVICES=1 HOME=/home/pi USER=pi XDG_CURRENT_DESKTOP=labwc:wlroots
 n=0; shot(){ n=$((n+1)); grim /w/out/$(printf %02d $n)-$1.png; }
@@ -17,18 +19,19 @@ wf-panel-pi >/tmp/panel.log 2>&1 & sleep 6; shot bar-like-his
 bash ~/apps/clock-settings/install.sh; sleep 2; shot bar-after-update; cat ~/.config/wf-panel-pi/*.ini
 python3 ~/.local/bin/clock-settings.py --set '%H:%M:%S'; sleep 2; shot bar-24h-seconds
 python3 ~/.local/bin/clock-settings.py --set '%-I:%M %p'; sleep 2; shot bar-12h
-at 1225 20 right; shot clock-rightclick; wtype -k Down; wtype -k Return; sleep 3; shot clock-prefs
-wtype -k Escape; sleep 1
-bash ~/apps/tidy-files/install.sh; cat ~/.config/gtk-3.0/settings.ini
-pcmanfm ~/Documents >/tmp/pc.log 2>&1 & P=$!; sleep 6; shot files
-at 481 201; sleep 1; shot list
+at 1225 20 right; shot clock-rightclick; at 1150 59; sleep 2; shot clock-prefs
+bash ~/apps/tidy-files/install.sh; cat ~/.config/labwc/environment
+labwc --exit; sleep 2; pkill -x wf-panel-pi; sleep 1
+echo 'pcmanfm ~/Documents >/tmp/pc.log 2>&1 &' > ~/.config/labwc/autostart
+env -u WAYLAND_DISPLAY labwc -m >/tmp/labwc2.log 2>&1 & sleep 10; export WAYLAND_DISPLAY=$(ls $XDG_RUNTIME_DIR | grep -m1 '^wayland-[0-9]$'); P=$(pgrep -x pcmanfm)
+shot files; at 481 201; sleep 1; shot list
 echo "maps: $(grep -c tidy-checks /proc/$P/maps)"
 for y in 260 286 338; do at 487 $y; done; shot ticks
 at 487 286; shot untick
 at 560 312; shot plain-click
-at 487 260; wtype -M ctrl -k c -m ctrl; sleep 1; shot copy
-wtype -k Delete; sleep 2; shot trash
+at 487 260; wtype -k Delete; sleep 2; shot trash
+wtype -k Return; sleep 2; shot trash2; ls ~/Documents
 kill -0 $P && echo "file manager still running"
-for f in labwc panel pc; do echo "-- $f"; tail -n 12 /tmp/$f.log; done
+for f in labwc2 pc; do echo "-- $f"; tail -n 12 /tmp/$f.log; done
 L
 chown 1000 /tmp/live.sh; su pi -s /bin/bash -c "timeout 200 dbus-run-session bash /tmp/live.sh" 2>&1 | grep -v "dbus-daemon\|GVFS\|^$"
