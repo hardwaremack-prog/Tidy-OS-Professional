@@ -1,0 +1,259 @@
+#### qemu
+qemu-system-aarch64: terminating on signal 15 from pid 45628 (timeout)
+      4 SD: Unknown CMD52 for spec v2.00
+      4 SD: Unknown CMD5 for spec v2.00
+      1 bcm2835_sdhost_read: Bad offset c
+total 1319412
+-rwxr-xr-x 1 runner runner      34751 Dec 19 04:05 bcm2710-rpi-3-b.dtb
+-rwxr-xr-x 1 runner runner        172 Dec 19 04:05 cmdline.txt
+-rwxr-xr-x 1 runner runner   18485561 Dec 19 04:05 initramfs8
+-rwxr-xr-x 1 runner runner   10266822 Dec 19 04:05 kernel8.img
+-rw-r--r-- 1 runner runner        294 Dec 19 04:05 q.txt
+-rw-r--r-- 1 runner runner         71 Dec 19 04:21 qe.txt
+-rw-r--r-- 1 runner runner    1152015 Dec 19 04:21 s.ppm
+-rw-r--r-- 1 runner runner      32357 Dec 19 04:06 s0.txt
+-rw-r--r-- 1 runner runner          0 Dec 19 04:05 s1.txt
+-rw-r--r-- 1 runner runner 1321140224 Dec 19 04:21 sd.qcow2
+#### serial 0
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    0.000000] Linux version 6.18.65+rpt-rpi-v8 (serge@raspberrypi.com) (aarch64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP
+[    0.000000] KASLR disabled due to lack of seed
+[    0.000000] Machine model: Raspberry Pi 3 Model B
+[    0.000000] earlycon: pl11 at MMIO32 0x000000003f201000 (options '')
+[    0.000000] printk: legacy bootconsole [pl11] enabled
+[    0.000000] printk: debug: skip boot console de-registration.
+[    0.000000] printk: debug: ignoring loglevel setting.
+[    0.000000] efi: UEFI not found.
+[    0.000000] Reserved memory: created CMA memory pool at 0x0000000038000000, size 64 MiB
+[    0.000000] OF: reserved mem: initialized node linux,cma, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x0000000038000000..0x000000003bffffff (65536 KiB) map reusable linux,cma
+[    0.000000] NUMA: Faking a node at [mem 0x0000000000000000-0x000000003bffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0x37df9280-0x37dfbfff]
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000000000000-0x000000003bffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000000000-0x000000003bffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x000000003bffffff]
+[    0.000000] On node 0, zone DMA: 16384 pages in unavailable ranges
+[    0.000000] percpu: Embedded 33 pages/cpu s96280 r8192 d30696 u135168
+[    0.000000] pcpu-alloc: s96280 r8192 d30696 u135168 alloc=33*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: ARM erratum 843419
+[    0.000000] CPU features: detected: ARM erratum 845719
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: earlycon=pl011,mmio32,0x3f201000 keep_bootcon ignore_loglevel console=serial0,115200 console=tty1 root=PARTUUID=b81f72ab-02 rootfstype
+[    0.000000] blacklisting initcall bcm2835_wdt_driver_init
+[    0.000000] Unknown kernel command line parameters "splash", will be passed to user space.
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 245760
+[    0.000000] Policy zone: DMA
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    2.863374] Init: Power Port (1)
+[    2.866988] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.18
+[    2.867744] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    2.868396] usb usb1: Product: DWC OTG Controller
+[    2.868988] usb usb1: Manufacturer: Linux 6.18.65+rpt-rpi-v8 dwc_otg_hcd
+[    2.869700] usb usb1: SerialNumber: 3f980000.usb
+[    2.873208] hub 1-0:1.0: USB hub found
+[    2.874347] hub 1-0:1.0: 1 port detected
+[    2.878222] dwc_otg: FIQ disabled
+[    2.878859] dwc_otg: NAK holdoff enabled
+[    2.879410] dwc_otg: FIQ split-transaction FSM disabled
+[    2.880036] Module dwc_common_port init
+[    2.883475] usbcore: registered new interface driver uas
+[    2.884345] usbcore: registered new interface driver usb-storage
+[    2.886304] mousedev: PS/2 mouse device common for all mice
+[    2.889002] initcall bcm2835_wdt_driver_init blacklisted
+[    2.890077] cpu cpu0: Cannot get clock for CPU0
+[    2.890697] raspberrypi-cpufreq raspberrypi-cpufreq: probe with driver raspberrypi-cpufreq failed with error -2
+[    2.892281] sdhci: Secure Digital Host Controller Interface driver
+[    2.892913] sdhci: Copyright(c) Pierre Ossman
+[    2.893851] sdhci-pltfm: SDHCI platform and OF driver helper
+[    2.895175] hid: raw HID events driver (C) Jiri Kosina
+[    2.896230] usbcore: registered new interface driver usbhid
+[    2.896866] usbhid: USB HID core driver
+[    2.903364] bcm2835_vchiq 3f00b840.mailbox: failed to set channelbase (response: f8100000)
+[    2.904189] bcm2835_vchiq 3f00b840.mailbox: arm: Could not initialize vchiq platform
+[    2.910067] hw perfevents: enabled with armv8_cortex_a53 PMU driver, 7 (0,8000003f) counters available
+[    2.914652] NET: Registered PF_PACKET protocol family
+[    2.916562] Key type dns_resolver registered
+[    2.958787] registered taskstats version 1
+[    2.960846] Loading compiled-in X.509 certificates
+[    2.978959] Demotion targets for Node 0: null
+[    2.980082] Key type .fscrypt registered
+[    2.980706] Key type fscrypt-provisioning registered
+[    2.992874] uart-pl011 3f201000.serial: cts_event_workaround enabled
+[    2.995843] 3f201000.serial: ttyAMA1 at MMIO 0x3f201000 (irq = 99, base_baud = 0) is a PL011 rev2
+[    2.998002] serial serial0: tty port ttyAMA1 registered
+[    3.001942] raspberrypi-exp-gpio soc:firmware:expgpio: Failed to get GPIO 5 config (0 85)
+[    3.002481] bcm2835-aux-uart 3f215040.serial: there is not valid maps for state default
+[    3.003533] raspberrypi-exp-gpio soc:firmware:expgpio: Failed to get GPIO 5 config (0 85)
+[    3.004830] reg-fixed-voltage cam1_regulator: setup of GPIO (default) failed: -5
+[    3.005712] reg-fixed-voltage cam1_regulator: error -EIO: can't get GPIO
+[    3.006387] bcm2835-aux-uart 3f215040.serial: error -EINVAL: unable to register 8250 port
+[    3.006434] reg-fixed-voltage cam1_regulator: probe with driver reg-fixed-voltage failed with error -5
+[    3.007317] bcm2835-aux-uart 3f215040.serial: probe with driver bcm2835-aux-uart failed with error -22
+[    3.011651] bcm2835-power bcm2835-power: ASB register ID returned 0x00000000
+[    3.017704] mmc-bcm2835 3f300000.mmcnr: mmc_debug:0 mmc_debug2:0
+[    3.018593] mmc-bcm2835 3f300000.mmcnr: DMA channel allocated
+[    3.047911] of_cfs_init
+[    3.050157] of_cfs_init: OK
+[    3.052894] clk: Disabling unused clocks
+[    3.054067] PM: genpd: Disabling unused power domains
+[    3.123824] sdhost-bcm2835 3f202000.mmc: loaded - DMA enabled (>1)
+[    3.181629] mmc0: host does not support reading read-only switch, assuming write-enable
+[    3.183581] mmc0: new high speed SDHC card at address 4567
+[    3.187966] mmcblk0: mmc0:4567 QEMU! 16.0 GiB
+[    3.191188] Freeing unused kernel memory: 2048K
+[    3.193524] Run /init as init process
+[    3.194498]   with arguments:
+[    3.195138]     /init
+[    3.195748]     splash
+[    3.196349]   with environment:
+[    3.196949]     HOME=/
+[    3.197637]     TERM=linux
+[    3.201856]  mmcblk0: p1 p2
+[    3.203966] mmcblk0: mmc0:4567 QEMU! 16.0 GiB
+[    5.541569] raid6: neonx8   gen()  4309 MB/s
+[    5.609356] raid6: neonx4   gen()  3210 MB/s
+[    5.677320] raid6: neonx2   gen()  2636 MB/s
+[    5.745348] raid6: neonx1   gen()  1911 MB/s
+[    5.813438] raid6: int64x8  gen()  2074 MB/s
+[    5.881413] raid6: int64x4  gen()  2822 MB/s
+[    5.949362] raid6: int64x2  gen()  2183 MB/s
+[    6.017326] raid6: int64x1  gen()  1726 MB/s
+[    6.017892] raid6: using algorithm neonx8 gen() 4309 MB/s
+[    6.085527] raid6: .... xor() 1572 MB/s, rmw enabled
+[    6.086253] raid6: using neon recovery algorithm
+[    6.091171] async_tx: api initialized (async)
+[    6.098614] xor: measuring software checksum speed
+[    6.100096]    8regs           :  4878 MB/sec
+[    6.101200]    32regs          :  5381 MB/sec
+[    6.103204]    arm64_neon      :  2955 MB/sec
+[    6.103911] xor: using function: 32regs (5381 MB/sec)
+[    8.196180] EXT4-fs (mmcblk0p2): mounted filesystem 80900126-4ec2-49d4-9fb2-fbd67650b0fd ro with ordered data mode. Quota mode: none.
+[   12.496149] systemd[1]: System time advanced to timestamp on /var/lib/systemd/timesync/clock: Thu 2026-12-17 23:19:17 EST
+[   13.235186] NET: Registered PF_INET6 protocol family
+[   13.242172] Segment Routing with IPv6
+[   13.242462] In-situ OAM (IOAM) with IPv6
+[   13.325341] mmc1: Timeout waiting for hardware interrupt.
+[   13.326294] platform leds: deferred probe pending: leds-gpio: Failed to get GPIO '/leds/led-act'
+[   13.582339] mmc1: Failed to initialize a non-removable card
+[   13.714756] systemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID 
+[   13.715662] systemd[1]: Detected architecture arm64.
+[   13.849682] systemd[1]: Hostname set to <tidy-pi>.
+[   13.905738] systemd[1]: Initializing machine ID from random generator.
+[   13.906865] systemd[1]: Installed transient /etc/machine-id file.
+[   15.937576] systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+[   18.887253] zram_generator::config[217]: zram0: system has too much memory (916MB), limit is 0MB, ignoring.
+[   28.763723] systemd[1]: Queued start job for default target graphical.target.
+[   28.896191] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[   28.902356] systemd[1]: Created slice system-rpi\x2dsetup\x2dloop.slice - Slice /system/rpi-setup-loop.
+[   28.906581] systemd[1]: Created slice system-systemd\x2dfsck.slice - Slice /system/systemd-fsck.
+[   28.910295] systemd[1]: Created slice system-systemd\x2dzram\x2dsetup.slice - Slice /system/systemd-zram-setup.
+[   28.915423] systemd[1]: Created slice system-xfs_scrub.slice - xfs_scrub background service slice.
+[   28.918436] systemd[1]: Created slice user.slice - User and Session Slice.
+[   28.920025] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[   28.924676] systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[   28.925977] systemd[1]: Expecting device dev-disk-by\x2dpartuuid-b81f72ab\x2d01.device - /dev/disk/by-partuuid/b81f72ab-01...
+[   28.926718] systemd[1]: Expecting device dev-dri-card0.device - /dev/dri/card0...
+[   28.927038] systemd[1]: Expecting device dev-dri-renderD128.device - /dev/dri/renderD128...
+[   28.927439] systemd[1]: Expecting device dev-zram0.device - /dev/zram0...
+[   28.928049] systemd[1]: Reached target nss-user-lookup.target - User and Group Name Lookups.
+[   28.928542] systemd[1]: Reached target slices.target - Slice Units.
+[   28.979306] systemd[1]: Listening on rpcbind.socket - RPCbind Server Activation Socket.
+[   28.991249] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[   28.992858] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[   28.994625] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[   28.995938] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[   28.996989] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[   28.997706] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[   28.998894] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[   29.000223] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[   29.002395] systemd[1]: dev-hugepages.mount - Huge Pages File System skipped, unmet condition check ConditionPathExists=/sys/kernel/mm/hugepages
+[   29.027312] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[   29.035566] systemd[1]: Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+[   29.043881] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[   29.058987] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[   29.060301] systemd[1]: auth-rpcgss-module.service - Kernel Module supporting RPCSEC_GSS skipped, unmet condition check ConditionPathExists=/etc/krb5.keytab
+[   29.143217] systemd[1]: Starting keyboard-setup.service - Set the console keyboard layout...
+[   29.165592] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[   29.200595] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+[   29.267252] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   29.295479] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[   29.334260] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[   29.336078] systemd[1]: systemd-fsck-root.service - File System Check on Root Device skipped, unmet condition check ConditionPathExists=!/run/initramfs/fsck-root
+[   29.337008] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efiva
+[   29.390519] systemd[1]: Starting systemd-journald.service - Journal Service...
+[   29.415410] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[   29.418503] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[   29.448893] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[   29.450275] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[   29.458831] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[   29.475639] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[   29.517034] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[   29.524583] systemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+[   29.531208] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[   29.540644] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[   29.595919] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[   29.646752] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[   30.038465] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[   30.047280] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[   30.064878] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[   30.083077] EXT4-fs (mmcblk0p2): re-mounted 80900126-4ec2-49d4-9fb2-fbd67650b0fd r/w.
+[   30.130662] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[   30.132986] systemd[1]: regenerate_ssh_host_keys.service - Regenerate SSH host keys skipped, unmet condition check ConditionFirstBoot=yes
+[   30.150476] systemd[1]: Starting rpi-resize-swap-file.service - rpi-resize-var-swap-service - resize swapfile...
+[   30.184232] systemd[1]: Starting systemd-growfs-root.service - Grow Root File System...
+[   30.250520] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, no trigger condition checks were met.
+[   30.283839] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[   30.300916] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[   30.304999] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[   30.312641] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[   30.326729] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[   30.328641] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[   30.349734] systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[   30.388680] zram: Added device: zram0
+[   30.737963] i2c_dev: i2c /dev entries driver
+[   30.820383] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[   30.857033] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[   30.861001] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   30.863001] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   30.966229] fuse: init (API version 7.45)
+[   30.988251] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[   30.999199] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[   31.086533] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[   31.134849] systemd-journald[306]: Collecting audit messages is disabled.
+[   31.375990] systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[   31.630998] EXT4-fs (mmcblk0p2): resizing filesystem from 1774447 to 1774447 blocks
+[   31.640268] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[   31.795656] systemd[1]: Started systemd-journald.service - Journal Service.
+[   32.311570] systemd-journald[306]: Received client request to flush runtime journal.
+[   34.012021] loop0: detected capacity change from 0 to 1189888
+[   36.027256] zram: setup backing device /dev/disk/by-backingfile/var-swap
+[   36.136856] zram0: detected capacity change from 0 to 1875968
+[   38.257875] Adding 937980k swap on /dev/zram0.  Priority:100 extents:1 across:937980k SS
+[   39.785925] rpi-gpiomem 3f200000.gpiomem: window base 0x3f200000 size 0x00001000
+[   39.802592] rpi-gpiomem 3f200000.gpiomem: initialised 1 regions as /dev/gpiomem
+[   41.334181] Bluetooth: Core ver 2.22
+[   41.334678] NET: Registered PF_BLUETOOTH protocol family
+[   41.334843] Bluetooth: HCI device and connection manager initialized
+[   41.335147] Bluetooth: HCI socket layer initialized
+[   41.335322] Bluetooth: L2CAP socket layer initialized
+[   41.335582] Bluetooth: SCO socket layer initialized
+[   41.888878] Bluetooth: HCI UART driver ver 2.3
+[   41.889191] Bluetooth: HCI UART protocol H4 registered
+[   41.889885] Bluetooth: HCI UART protocol Three-wire (H5) registered
+[   41.900572] raspberrypi-exp-gpio soc:firmware:expgpio: Failed to get GPIO 0 config (0 80)
+[   41.901604] raspberrypi-exp-gpio soc:firmware:expgpio: Failed to get GPIO 0 config (0 80)
+[   41.901818] hci_uart_bcm serial0-0: setup of GPIO shutdown failed: -5
+[   41.902054] hci_uart_bcm serial0-0: probe with driver hci_uart_bcm failed with error -5
+[   41.912485] Bluetooth: HCI UART protocol Broadcom registered
+#### serial 1

@@ -1,0 +1,179 @@
+
+##### Raspberry Pi OS
+/home/runner/work/Tidy-OS-Professional/Tidy-OS-Professional/work/base.img.xz: OK
+
+##### Room to work
+rootfs: 138239/322560 files (0.1% non-contiguous), 1081522/1288192 blocks
+resize2fs 1.47.0 (5-Feb-2023)
+Resizing the filesystem on /dev/loop0p2 to 2598912 (4k) blocks.
+The filesystem on /dev/loop0p2 is now 2598912 (4k) blocks long.
+
+
+##### Apps
+     0.1 MB  68k-mac-museum (2 files)
+     0.0 MB  Airborne (1 files)
+     0.0 MB  Engine-Dyno-3D (1 files)
+     0.0 MB  Frogger (1 files)
+     0.7 MB  Heltec-FT8 (10 files)
+     3.8 MB  Heltec-Meshtastic-Tap (34 files)
+     0.7 MB  Heltec-PSK31 (10 files)
+     0.2 MB  IR-Pilot (9 files)
+     0.0 MB  Keeper-Cars (1 files)
+     0.0 MB  MP-Battle-Arena (1 files)
+     0.0 MB  Missile-Command (1 files)
+     0.6 MB  Modern-Day-SD-Card-Validator (16 files)
+     0.1 MB  Pi--VNC-turbo (8 files)
+     0.2 MB  Pi-Droid-Setup (7 files)
+     1.2 MB  Pi-Pironman-Pilot-CTRL (16 files)
+     1.4 MB  Pi-PodDeck-GUI (19 files)
+     0.7 MB  Pi-RaidForge (17 files)
+     0.1 MB  Pi-Startup (8 files)
+     2.1 MB  Pi-Task-Manager-HotSpot (30 files)
+     0.9 MB  PiMesh (21 files)
+     0.3 MB  Remote-PI-HTML5 (19 files)
+     0.0 MB  Sammy-the-Snake-3D (1 files)
+     0.0 MB  StuntCopter (1 files)
+     0.0 MB  Subwoofer-Dyno (1 files)
+     0.0 MB  TI84-Style-Calculator (1 files)
+     0.0 MB  Winamp-Reconstructed (1 files)
+     0.1 MB  blockscape (1 files)
+     0.0 MB  blueprint-city (1 files)
+     0.1 MB  blueprint-wiki (13 files)
+     0.0 MB  brainrot-heist (1 files)
+     0.0 MB  checkers-3d (1 files)
+     0.0 MB  circuit-lab (1 files)
+     0.0 MB  classical-recital-player (1 files)
+     1.0 MB  claude-pulse (17 files)
+     0.0 MB  crt-linux (1 files)
+     0.0 MB  crt-powershell (1 files)
+     0.5 MB  dead-mall-arena (38 files)
+     0.0 MB  dns-status (1 files)
+     0.0 MB  dos-286-emulator (2 files)
+     0.0 MB  drift-backup (1 files)
+     0.0 MB  drill-game (1 files)
+     0.2 MB  dusk-glider (1 files)
+     0.0 MB  ember-valley (1 files)
+     0.3 MB  fernlight-frostfall (1 files)
+     0.2 MB  fernlight-hollow (1 files)
+     0.5 MB  frostfall-cabins (24 files)
+     1.0 MB  hal-9000 (1 files)
+     0.0 MB  ham-radio-museum (1 files)
+     0.0 MB  last-pantry (5 files)
+     0.0 MB  latch (1 files)
+     0.0 MB  liked-songs-midi-jukebox (2 files)
+     0.0 MB  macbandit (1 files)
+     0.0 MB  macbasic (1 files)
+     0.0 MB  matrix-rain (1 files)
+     0.5 MB  meshmule (11 files)
+     0.1 MB  my-apps-pi500 (10 files)
+     0.0 MB  neat (1 files)
+     0.4 MB  netpulse (11 files)
+     0.6 MB  netsentry (11 files)
+     0.0 MB  network-monitor (1 files)
+     0.7 MB  overdrive (10 files)
+     0.1 MB  pi-lag-meter (4 files)
+     5.1 MB  pi-server-suite (199 files)
+     0.6 MB  pidirstat (6 files)
+     0.6 MB  pisnip (9 files)
+     0.1 MB  ponfleet (14 files)
+     0.3 MB  ponlab (18 files)
+     0.0 MB  raspberry-pi-launch-fixer (3 files)
+     0.0 MB  raspberry-pi-museum (1 files)
+     0.0 MB  realm-wars (1 files)
+     0.4 MB  rpi400-performance (10 files)
+     0.0 MB  sim-fish (1 files)
+     0.0 MB  skid-scout (5 files)
+     0.0 MB  spindle (13 files)
+     0.0 MB  spruce (1 files)
+     0.2 MB  station-blackout (1 files)
+     1.6 MB  tessera-office (49 files)
+     5.0 MB  the-shelf (131 files)
+     0.1 MB  tidy (1 files)
+     0.8 MB  tidy-oled-pi (43 files)
+     2.7 MB  tidy-suite (38 files)
+     0.0 MB  weather-monitor (1 files)
+     0.0 MB  what-can-you-do-with-ai (1 files)
+     0.0 MB  wifi-share (2 files)
+37 MB in 84 apps
+
+##### Tidy OS
+
+=== Packages
+update-initramfs: Generating /boot/initrd.img-6.18.65+rpt-rpi-2712
+'/boot/initrd.img-6.18.65+rpt-rpi-2712' -> '/boot/firmware/initramfs_2712'
+Processing triggers for hicolor-icon-theme (0.18-2) ...
+
+=== Python parts
+[global]
+extra-index-url = https://www.piwheels.org/simple
+find-links = /usr/share/tidyos/wheels
+
+45
+
+=== The Shelf's parts
+npm WARN deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 172 packages in 983ms
+14M	/usr/share/tidyos/npm-cache
+
+=== TidyOS Pro
+Processing triggers for libc-bin (2.41-12+rpt2+deb13u6) ...
+-rwxr-xr-x 1 root root 9078632 Dec 19 03:58 /usr/lib/tidyos/tidyos-pro
+libc6 libgcc-s1 libjpeg62-turbo libmbedcrypto16 libsqlite3-0 libssl3t64 libstdc++6 libzstd1 zlib1g 
+Processing triggers for libc-bin (2.41-12+rpt2+deb13u6) ...
+-rwxr-xr-x 1 root root 2893408 Dec 19 03:58 /usr/lib/tidyos/tidyos-pro
+
+=== Name
+dpkg-divert: warning: diverting file '/usr/lib/os-release' from an Essential package with rename is dangerous, use --no-rename
+
+=== Look
+/etc/chromium.d/00-rpi-vars
+
+=== Ctrl+Alt+B for Bluetooth
+shortcut already there: ['<keybind key="C-A-b"']
+95:      <keybind key="C-A-b"><action name="Execute" command="/usr/bin/python3 /usr/lib/tidyos/bluetooth/pair.py --pair"/></keybind>
+128:      <windowRule title="Bluetooth*pair*" matchOnce="no"><action name="ToggleAlwaysOnTop"/><action name="Raise"/><action name="Focus"/></windowRule>
+labwc 0.20.2 (+xwayland +nls +rsvg +libsfdo) wlroots-0.20.2
+
+=== Menu
+
+=== Start-up and shutdown
+'/boot/initrd.img-6.18.65+rpt-rpi-v8' -> '/boot/firmware/initramfs8'
+update-initramfs: Generating /boot/initrd.img-6.18.65+rpt-rpi-2712
+'/boot/initrd.img-6.18.65+rpt-rpi-2712' -> '/boot/firmware/initramfs_2712'
+console=serial0,115200 console=tty1 root=PARTUUID=b81f72ab-02 rootfstype=ext4 fsck.repair=yes rootwait resize splash plymouth.ignore-serial-consoles loglevel=5 logo.nologo
+-rwxr-xr-x 1 root root 18485561 Dec 19 03:58 /boot/firmware/initramfs8
+-rwxr-xr-x 1 root root 18483538 Dec 19 03:58 /boot/firmware/initramfs_2712
+6
+
+=== First start
+
+=== Tidy up
+5.2G	/
+268K	/usr/share/tidyos/wallpaper.jpg
+2.5M	/usr/share/tidyos/portal
+14M	/usr/share/tidyos/npm-cache
+23M	/usr/share/tidyos/wheels
+36M	/usr/share/tidyos/bundle
+
+##### Shrink
+rootfs: 178848/645120 files (0.1% non-contiguous), 1396972/2598912 blocks
+resize2fs 1.47.0 (5-Feb-2023)
+Resizing the filesystem on /dev/loop0p2 to 1672047 (4k) blocks.
+The filesystem on /dev/loop0p2 is now 1672047 (4k) blocks long.
+
+resize2fs 1.47.0 (5-Feb-2023)
+Resizing the filesystem on /dev/loop0p2 to 1774447 (4k) blocks.
+The filesystem on /dev/loop0p2 is now 1774447 (4k) blocks long.
+
+Disk /home/runner/work/Tidy-OS-Professional/Tidy-OS-Professional/work/tidy.img: 7.28 GiB, 7813394432 bytes, 15260536 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0xb81f72ab
+
+Device                                                                     Boot   Start      End  Sectors  Size Id Type
+/home/runner/work/Tidy-OS-Professional/Tidy-OS-Professional/work/tidy.img1        16384  1064959  1048576  512M  c W95 FAT32 (LBA)
+/home/runner/work/Tidy-OS-Professional/Tidy-OS-Professional/work/tidy.img2      1064960 15260535 14195576  6.8G 83 Linux
+-rw-r--r-- 1 runner runner 7813394432 Dec 19 03:58 /home/runner/work/Tidy-OS-Professional/Tidy-OS-Professional/work/tidy.img
