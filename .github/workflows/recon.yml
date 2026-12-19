@@ -1,14 +1,15 @@
 name: Look inside Raspberry Pi OS
-on: {workflow_dispatch: {}, push: {branches: [recon]}}
+on: {push: {branches: [recon]}}
 permissions: {contents: write}
+concurrency: {group: recon, cancel-in-progress: true}
 jobs:
   look:
     runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: bash tools/recon.sh 2>&1 | tee recon.txt
-      - name: Save the notes
-        if: always()
+      - run: mkdir -p out && docker run --rm --privileged -v $PWD:/w debian:trixie bash /w/tools/recon.sh 2>&1 | tee out/recon.txt
+      - if: always()
         run: |
-          git config user.name tidy-build; git config user.email tidy-build@users.noreply.github.com
-          git checkout --orphan ci-notes; git rm -rfq --cached . ; git add -f recon.txt theme.tgz; git commit -qm "recon"; git push -f origin ci-notes
+          sudo chown -R $USER .; mv out /tmp/n; git config user.name tidy-build; git config user.email tidy-build@users.noreply.github.com
+          git checkout -q --orphan boot-notes; git rm -rfq --cached .; mkdir -p notes; cp -r /tmp/n/. notes/; git add -f notes; git commit -qm "notes"; git push -qf origin boot-notes
