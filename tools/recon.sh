@@ -26,11 +26,10 @@ echo 'wf-panel-pi >/dev/null 2>&1 & sleep 5; pcmanfm ~/Documents >/tmp/pc.log 2>
 env -u WAYLAND_DISPLAY labwc -m >/tmp/labwc2.log 2>&1 & sleep 13; export WAYLAND_DISPLAY=$(ls $XDG_RUNTIME_DIR | grep -m1 '^wayland-[0-9]$'); P=$(pgrep -x pcmanfm)
 shot files; at 481 201; sleep 1; shot list
 echo "maps: $(grep -c tidy-checks /proc/$P/maps)"
-for y in 260 286 338; do at 487 $y; done; shot ticks
-at 487 286; shot untick
-at 560 312; shot plain-click
-at 487 260; wtype -k Delete; sleep 2; shot trash
-wtype -k Return; sleep 2; shot trash2; ls ~/Documents
+for y in 262 290 346 374; do at 487 $y; done; shot ticks
+at 487 290; shot untick
+wtype -k Delete; sleep 2; shot trash; wtype -k Return; sleep 3; shot after; ls ~/Documents
+at 560 262; shot plain-click
 kill -0 $P && echo "file manager still running"
 for f in labwc2 pc; do echo "-- $f"; tail -n 12 /tmp/$f.log; done
 L

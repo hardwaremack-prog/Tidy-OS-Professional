@@ -40,8 +40,17 @@ static gboolean pressed (GtkWidget *w, GdkEventButton *ev, gpointer data)
         else gtk_tree_selection_select_path (sel, path);
         gtk_widget_queue_draw (w);
     }
+    if (ours) g_object_set_data (G_OBJECT (w), BOX "-down", GINT_TO_POINTER (1));
     gtk_tree_path_free (path);
     return ours;
+}
+
+/* the file manager narrows the selection to one file when the button comes up: not after a click on a box */
+static gboolean released (GtkWidget *w, GdkEventButton *ev, gpointer data)
+{
+    if (ev->button != 1 || !g_object_get_data (G_OBJECT (w), BOX "-down")) return FALSE;
+    g_object_set_data (G_OBJECT (w), BOX "-down", NULL);
+    return TRUE;
 }
 
 /* the Name column is the one with the file's icon in it */
@@ -81,6 +90,7 @@ static gboolean mapped (GSignalInvocationHint *hint, guint n, const GValue *v, g
         {
             g_object_set_data (o, BOX, GINT_TO_POINTER (1));
             g_signal_connect (o, "button-press-event", G_CALLBACK (pressed), NULL);
+            g_signal_connect (o, "button-release-event", G_CALLBACK (released), NULL);
             g_signal_connect (o, "columns-changed", G_CALLBACK (add_boxes), NULL);
         }
         add_boxes (GTK_TREE_VIEW (o), NULL);
