@@ -22,14 +22,15 @@ python3 ~/.local/bin/clock-settings.py --set '%-I:%M %p'; sleep 2; shot bar-12h
 at 1225 20 right; shot clock-rightclick; at 1150 59; sleep 2; shot clock-prefs
 bash ~/apps/tidy-files/install.sh; cat ~/.config/labwc/environment
 pkill -x wf-panel-pi; sleep 1; pkill -x labwc; sleep 3; pgrep -a labwc; rm -f $XDG_RUNTIME_DIR/wayland-0*; ls $XDG_RUNTIME_DIR
-echo 'wf-panel-pi >/dev/null 2>&1 & sleep 5; pcmanfm ~/Documents >/tmp/pc.log 2>&1 &' > ~/.config/labwc/autostart
+echo 'pcmanfm ~/Documents >/tmp/pc.log 2>&1 &' > ~/.config/labwc/autostart
 env -u WAYLAND_DISPLAY labwc -m >/tmp/labwc2.log 2>&1 & sleep 13; export WAYLAND_DISPLAY=$(ls $XDG_RUNTIME_DIR | grep -m1 '^wayland-[0-9]$'); P=$(pgrep -x pcmanfm)
-shot files; at 481 201; sleep 1; shot list
+shot files; at 481 180; sleep 1; shot list
 echo "maps: $(grep -c tidy-checks /proc/$P/maps)"
-for y in 262 290 346 374; do at 487 $y; done; shot ticks
-at 487 290; shot untick
-wtype -k Delete; sleep 2; shot trash; wtype -k Return; sleep 3; shot after; ls ~/Documents
-at 560 262; shot plain-click
+for y in 241 269 325 353; do at 487 $y; done; shot ticks
+at 487 269; shot untick
+at 560 325 right; shot rightclick; wtype -k Escape; sleep 1
+wtype -k Delete; sleep 2; shot trash; wtype -k Return; sleep 3; ls ~/Documents; shot after
+at 560 241; shot plain-click
 kill -0 $P && echo "file manager still running"
 for f in labwc2 pc; do echo "-- $f"; tail -n 12 /tmp/$f.log; done
 L
