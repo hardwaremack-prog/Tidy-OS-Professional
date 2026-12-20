@@ -5,9 +5,15 @@ concurrency: {group: recon, cancel-in-progress: true}
 jobs:
   look:
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 30
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
+      - name: server files for a test, never saved
+        continue-on-error: true
+        timeout-minutes: 14
+        run: |
+          mkdir -p hlds && chmod 777 hlds; docker run --privileged --rm tonistiigi/binfmt --install amd64,386 >/dev/null
+          for i in 1 2 3 4; do docker run --rm --platform linux/amd64 -v $PWD/hlds:/h cm2network/steamcmd:latest bash -c './steamcmd.sh +force_install_dir /h +login anonymous +app_set_config 90 mod cstrike +app_update 90 validate +quit' 2>&1 | tail -3; ls hlds; [ -f hlds/cstrike/maps/de_dust2.bsp ] && break; done
       - run: mkdir -p out && docker run --rm --privileged -v $PWD:/w debian:trixie bash /w/tools/recon.sh 2>&1 | tee out/recon.txt
       - if: always()
         run: |
