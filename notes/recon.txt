@@ -1,0 +1,107 @@
+Unable to find image 'debian:trixie' locally
+trixie: Pulling from library/debian
+9eeb2fc61187: Pulling fs layer
+9eeb2fc61187: Verifying Checksum
+9eeb2fc61187: Download complete
+9eeb2fc61187: Pull complete
+Digest: sha256:a6a49c76a9f57125e5351d1fabd20e68b6ee5a0d4a2346dc95e793f240f081c9
+Status: Downloaded newer image for debian:trixie
+== minecraft
+support missing for "DejaVu Sans Mono", script 32 [0m[2m(unknown:0)[0m
+[2m     0.250[0m [1m[34mI:[0m [1m[qt.text.font.db][22m OpenType support missing for "DejaVu Serif", script 32 [0m[2m(unknown:0)[0m
+[2m     0.250[0m [1m[34mI:[0m [1m[qt.text.font.db][22m OpenType support missing for "", script 32 [0m[2m(unknown:0)[0m
+[2m     0.256[0m [1m[34mI:[0m [1m[qt.text.font.db][22m OpenType support missing for "DejaVu Sans", script 16 [0m[2m(unknown:0)[0m
+[2m     0.257[0m [1m[34mI:[0m [1m[qt.text.font.db][22m OpenType support missing for "DejaVu Sans Mono", script 16 [0m[2m(unknown:0)[0m
+[2m     0.257[0m [1m[34mI:[0m [1m[qt.text.font.db][22m OpenType support missing for "DejaVu Serif", script 16 [0m[2m(unknown:0)[0m
+[2m     0.257[0m [1m[34mI:[0m [1m[qt.text.font.db][22m OpenType support missing for "", script 16 [0m[2m(unknown:0)app
+checked
+== quake, nothing there
+dbus-daemon[7406]: [session uid=1000 pid=7406 pidfd=5] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=1000 pid=7471 comm="zenity --question --title Quake III Arena --width" label="unconfined")
+dbus-daemon[7406]: [session uid=1000 pid=7406 pidfd=5] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[7485]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=1000 pid=7471 comm="zenity --question --title Quake III Arena --width" label="unconfined")
+dbus-daemon[7485]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+== quake, files on a stick
+total 32
+0 pak0.pk3
+4 pak1.pk3
+4 pak2.pk3
+4 pak3.pk3
+4 pak4.pk3
+4 pak5.pk3
+4 pak6.pk3
+4 pak7.pk3
+4 pak8.pk3
+== openarena
+544 msec to draw all images
+Com_TouchMemory: 0 msec
+UnnamedPlayer^7 entered the game
+== assaultcube
+/tmp/live.sh: line 10:  7609 Segmentation fault      timeout 35 bash ~/apps/assaultcube/play.sh -t0 -w1024 -h600 > /tmp/ac.log 2>&1
+incompatible game protocol (local protocol: 1300 :: server protocol: 130)
+if this occurs a lot, obtain an upgrade from http://assault.cubers.net
+incompatible game protocol (localtimeout: the monitored command dumped core
+== cs, nothing there
+NO SERVER FILES
+built in 90 s
+tes/cs_bot_use_entity.cpp.o
+[ 94%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/dlls/hostage/hostage.cpp.o
+[ 94%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/dlls/hostage/hostage_improv.cpp.o
+[ 94%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/dlls/hostage/hostage_localnav.cpp.o
+[ 95%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/dlls/hostage/states/hostage_animate.cpp.o
+[ 95%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/dlls/hostage/states/hostage_escape.cpp.o
+[ 95%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/dlls/hostage/states/hostage_follow.cpp.o
+[ 95%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/dlls/hostage/states/hostage_idle.cpp.o
+[ 95%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/dlls/hostage/states/hostage_retreat.cpp.o
+[ 96%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/public/tier0/platform_posix.cpp.o
+[ 96%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/engine/unicode_strtools.cpp.o
+[ 96%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/game_shared/shared_util.cpp.o
+[ 96%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/game_shared/voice_gamemgr.cpp.o
+[ 96%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/game_shared/bot/bot.cpp.o
+[ 97%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/game_shared/bot/bot_manager.cpp.o
+[ 97%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/game_shared/bot/bot_profile.cpp.o
+[ 97%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/game_shared/bot/bot_util.cpp.o
+[ 97%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/game_shared/bot/nav_area.cpp.o
+[ 97%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/game_shared/bot/nav_file.cpp.o
+[ 98%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/game_shared/bot/nav_node.cpp.o
+[ 98%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/game_shared/bot/nav_path.cpp.o
+[ 98%] Building CXX object 3rdparty/ReGameDLL_CS/regamedll/CMakeFiles/regamedll.dir/pm_shared/ 1088 /home/pi/.local/share/rpi-installer/counter-strike/game/cstrike/cl_dlls/client_arm64.so
+ 1152 /home/pi/.local/share/rpi-installer/counter-strike/game/cstrike/cl_dlls/menu_arm64.so
+ 4132 /home/pi/.local/share/rpi-installer/counter-strike/game/cstrike/dlls/cs_arm64.so
+ 2312 /home/pi/.local/share/rpi-installer/counter-strike/game/cstrike/dlls/yapb_arm64.so
+24988 /home/pi/.local/share/rpi-installer/counter-strike/game/cstrike/extras.pk3
+  588 /home/pi/.local/share/rpi-installer/counter-strike/game/filesystem_stdio.so
+    0 /home/pi/.local/share/rpi-installer/counter-strike/game/libSDL2-2.0.so
+    0 /home/pi/.local/share/rpi-installer/counter-strike/game/libSDL2.so
+ 6572 /home/pi/.local/share/rpi-installer/counter-strike/game/libmenu.so
+ 1464 /home/pi/.local/share/rpi-installer/counter-strike/game/libmenu_tui.so
+ 1700 /home/pi/.local/share/rpi-installer/counter-strike/game/libref_gl.so
+ 8444 /home/pi/.local/share/rpi-installer/counter-strike/game/libref_gl4es.so
+ 1788 /home/pi/.local/share/rpi-installer/counter-strike/game/libref_gles1.so
+ 1956 /home/pi/.local/share/rpi-installer/counter-strike/game/libref_gles2.so
+ 1680 /home/pi/.local/share/rpi-installer/counter-strike/game/libref_gles3compat.so
+   72 /home/pi/.local/share/rpi-installer/counter-strike/game/libref_null.so
+16636 /home/pi/.local/share/rpi-installer/counter-strike/game/libxash.so
+ 7160 /home/pi/.local/share/rpi-installer/counter-strike/game/libxash_ded.so
+ 1660 /home/pi/.local/share/rpi-installer/counter-strike/game/valve/extras.pk3
+   28 /home/pi/.local/share/rpi-installer/counter-strike/game/xash3d
+/home/pi/.local/share/rpi-installer/counter-strike/build.yVKojg/c/3rdparty/ReGameDLL_CS/regamedll/dlls/cbase.h:52:22: warning: 'virtual void CBaseEntity::Spawn()' was hidden [-Woverloaded-virtual=]
+   52 |         virtual void Spawn() {}
+      |                      ^~~~~
+In file included from /home/pi/.local/share/rpi-installer/counter-strike/build.yVKojg/c/3rdparty/ReGameDLL_CS/regamedll/dlls/cbase.h:500:
+/home/pi/.local/share/rpi-installer/counter-strike/build.yVKojg/c/3rdparty/ReGameDLL_CS/regamedll/dlls/player.h:339:14: note:   by 'void CBloodSplat::Spawn(entvars_t*)'
+  339 |         void Spawn(entvars_t *pevOwner);
+      |              ^~~~~
+[100%] Linking CXX shared library cs_arm64.so
+[100%] Built target regamedll
+-- Install configuration: "Release"
+-- Installing: /home/pi/.local/share/rpi-installer/counter-strike/build.yVKojg/i/cstrike/extras.pk3
+-- Installing: /home/pi/.local/share/rpi-installer/counter-strike/build.yVKojg/i/cstrike/cl_dlls/client_arm64.so
+-- Installing: /home/pi/.local/share/rpi-installer/counter-strike/build.yVKojg/i/cstrike/dlls/yapb_arm64.so
+-- Installing: /home/pi/.local/share/rpi-installer/counter-strike/build.yVKojg/i/cstrike/dlls/cs_arm64.so
+-- Installing: /home/pi/.local/share/rpi-installer/counter-strike/build.yVKojg/i/cstrike/cl_dlls/menu_arm64.so
+================================================================================
+Xash3D FWGS 0.21 (4281, cef200d, master, linux-arm64)
+Game started at Dec20 2026 [02:17.16]
+================================================================================
+Host_InitCommon: couldn't load gfx.wad
