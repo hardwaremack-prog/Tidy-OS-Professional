@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Tidy Finder
+Comment=Every Tidy system on your network
+Exec=xdg-open http://localhost:8465/
+Icon=tidyos
+Terminal=false
+Categories=X-Tidy;Utility;

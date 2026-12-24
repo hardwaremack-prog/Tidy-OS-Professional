@@ -6,6 +6,8 @@ A ready-to-flash system for the **Raspberry Pi 4, 400, 5 and 500 / 500+**. It is
 
 **[Install it](https://hardwaremack-prog.github.io/Tidy-OS-Professional/)** (opens Raspberry Pi Imager and always writes the newest version) or **[download the image](https://github.com/hardwaremack-prog/Tidy-OS-Professional/releases/latest)**
 
+### 📱 [Show the devices on my network](https://hardwaremack-prog.github.io/Tidy-OS-Professional/finder/)
+
 ![The desktop and menu](docs/desktop.png)
 
 ## Put it on a card
@@ -65,6 +67,23 @@ Pick **This card**. Tidy OS grows to fill it on the first start.
 
 Plus what comes on a normal Pi: Chromium, LibreOffice, Thonny, the file manager, terminal and Control Centre.
 
+## See your devices on your phone
+
+**[Open Tidy Finder](https://hardwaremack-prog.github.io/Tidy-OS-Professional/finder/)** on your phone, on your home Wi-Fi, and press **Show my devices**. It lists every The Shelf, TidyOS, TidyOS Pro and Tidy OS Professional with a link to open each one, then everything else that's connected.
+
+<img src="docs/finder.jpg" width="280" alt="Tidy Finder on a phone, with made-up devices">
+
+A phone's browser isn't allowed to look around a network, so one Pi does it. Cards made after version 1.2.2 have it already. On a Pi you already have, run this once:
+
+```
+curl -fsSL https://raw.githubusercontent.com/hardwaremack-prog/Tidy-OS-Professional/main/finder/install.sh | sudo bash
+```
+
+- Put it on each Tidy OS Professional Pi if you like. That way the finder knows each one for certain instead of saying "Likely".
+- It only reads pages, changes nothing, and looks only while someone has the list open. There is no password, so anyone on your Wi-Fi can open it.
+- It sees the network the Pi is on. Guest Wi-Fi and some mesh routers keep devices apart.
+- To take it off, run the same line ending in `sudo bash -s remove`.
+
 ## TidyOS Pro on a Pi
 
 ![TidyOS Pro in a window](docs/tidyos-pro.png)
@@ -112,9 +131,10 @@ It has run on **one real Pi so far**, from the 5 / 500 family. Every build goes 
 | Desktop, menu, Task Manager, TidyOS Pro, Portal | Opened and photographed |
 | Setting up from a phone | Simulated Wi-Fi: joined the Pi's network, Setup opened, home Wi-Fi saved, refused without the code |
 | Ctrl+Alt+B during Setup | Real key presses with a pretend Bluetooth mouse |
+| Tidy Finder | Not on the card yet: a pretend network with real copies of The Shelf, and stand-ins for the boards showing their real pages |
 | Copying to another drive | Copied to a pretend drive and compared, but not started from it |
 
-**Not tested:** a real Pi 4 or 400; starting from NVMe or USB; growing to fill the card; overclocking; real Wi-Fi and Bluetooth, including a real phone; the install link in Imager itself; sound; a real OLED. PiPortal and Pironman Pilot weren't installed in the tests.
+**Not tested:** a real Pi 4 or 400; starting from NVMe or USB; growing to fill the card; overclocking; real Wi-Fi and Bluetooth, including a real phone; the install link in Imager itself; sound; a real OLED; Tidy Finder on a real network or phone. PiPortal and Pironman Pilot weren't installed in the tests.
 
 ## Building it
 

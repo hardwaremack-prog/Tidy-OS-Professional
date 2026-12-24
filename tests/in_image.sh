@@ -28,7 +28,7 @@ id charles; getent shadow charles | cut -c1-12; ls /etc/sudoers.d; cat /etc/time
 find /home/charles/Desktop -maxdepth 1 | sort; ls "/home/charles/Desktop/Pi Tools" /home/charles/Desktop/Apps | tr '\n' ';'; find /home/charles ! -user charles | head; ls /opt
 echo "---- after a restart"; /usr/lib/tidyos/cleanup.sh; echo "cleanup $?"; getent passwd $W || echo "setup user is gone"; ls /etc/sudoers.d; systemctl is-enabled tidy-cleanup userconfig
 for p in 8080 8780 8790 8775 8070 8470 8410; do printf "port %s: " $p; curl -s -m 4 -o /dev/null -w '%{http_code}\n' http://127.0.0.1:$p/; done
-systemctl --failed --no-legend --plain
+systemctl restart tidy-finder; sleep 3; curl -s -m 5 http://127.0.0.1:8465/about; echo; curl -s -m 4 -o /dev/null -w 'Tidy Finder: %{http_code}\n' http://127.0.0.1:8465/; systemctl --failed --no-legend --plain
 shot charles desktop 30
 shot charles menu 34 'sleep 22; wfpanelctl smenu menu'
 shot charles tidyos-pro 70 'sleep 12; /usr/lib/tidyos/tidyos-pro-open.sh'

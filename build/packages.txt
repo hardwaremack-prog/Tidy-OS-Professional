@@ -5,6 +5,8 @@ python3-pil python3-pil.imagetk grim wl-clipboard xclip scrot x11-utils tesserac
 i2c-tools python3-smbus2 python3-gpiozero python3-lgpio python3-evdev python3-pyte playerctl mpg123 mpv python3-mutagen python3-numpy pulseaudio-utils fluidsynth fluid-soundfont-gm
 nodejs npm python3-flask python3-aiohttp openssl x11vnc wayvnc podman mdadm smartmontools iputils-ping
 python3-venv python3-pip python3-serial esptool libportaudio2 rtl-sdr bluez cdparanoia libchromaprint-tools eject python3-gi gir1.2-gtk-3.0
+# Tidy Finder: its .local name, and who made each device
+avahi-daemon avahi-utils ieee-data
 # setup, copying to another drive, and what Raspberry Pi OS calls recommended
 rsync parted fdisk dosfstools e2fsprogs unattended-upgrades libsqlite3-0
 libreoffice-writer libreoffice-calc libreoffice-impress libreoffice-gtk3 thonny

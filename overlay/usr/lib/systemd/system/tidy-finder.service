@@ -1,0 +1,23 @@
+[Unit]
+Description=Tidy Finder: your Tidy systems, on your phone (port 8465)
+After=network-online.target avahi-daemon.service
+Wants=network-online.target
+# on a Tidy OS card, not until Setup is done
+ConditionPathExists=|/etc/tidyos/setup-done
+ConditionPathExists=|!/usr/lib/tidyos/setupd.py
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/lib/tidyos/finder/tidy_finder.py
+DynamicUser=yes
+Restart=always
+RestartSec=5
+LimitNOFILE=4096
+MemoryMax=200M
+ProtectHome=yes
+ProtectSystem=strict
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target

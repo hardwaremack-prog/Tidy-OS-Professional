@@ -80,6 +80,9 @@ grep -rIl renderer-accessibility /etc/chromium* /usr/bin/chromium* /usr/lib/chro
 step "Ctrl+Alt+B for Bluetooth"
 bash /tmp/build/bluetooth.sh
 
+step "Tidy Finder"
+systemctl enable tidy-finder.service
+
 step "Menu"
 M=/etc/xdg/menus/rpd-applications.menu
 python3 - "$M" <<'P'
@@ -105,7 +108,7 @@ echo "America/New_York" > /etc/timezone; ln -sf /usr/share/zoneinfo/America/New_
 sed -i 's/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen; locale-gen >/dev/null; update-locale LANG=en_US.UTF-8
 sed -i 's/^XKBLAYOUT=.*/XKBLAYOUT="us"/' /etc/default/keyboard
 echo tidy-pi > /etc/hostname; sed -i 's/\braspberrypi\b/tidy-pi/' /etc/hosts
-python3 -m py_compile /usr/lib/tidyos/setupd.py $S/portal/portal.py
+python3 -m py_compile /usr/lib/tidyos/setupd.py /usr/lib/tidyos/finder/tidy_finder.py $S/portal/portal.py
 
 step "Tidy up"
 rm -f /usr/sbin/policy-rc.d /etc/machine-id /var/lib/dbus/machine-id; : > /etc/machine-id

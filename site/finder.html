@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidy Finder</title>
+<meta name="description" content="See every Shelf, TidyOS, TidyOS Pro and Tidy OS Professional on your network, from your phone.">
+<link rel="icon" href="../logo.png"><link rel="apple-touch-icon" href="../logo.png">
+<style>
+:root{--blue:#0054a8;--sun:#ffd43b;--ink:#10203a;--soft:#51617c;--line:#d5deea;--bg:#edf2fa}
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 Inter,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.w{max-width:640px;margin:0 auto;padding:0 20px}header{background:linear-gradient(#0f6fd2,#003a7a);color:#fff;padding:32px 0 36px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;margin-bottom:16px}h1{font-size:30px;line-height:1.15;margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}header p{margin:0 0 20px;color:#dbe9fb}
+.b{display:block;text-align:center;border-radius:12px;padding:18px 24px;font-weight:700;font-size:19px;text-decoration:none;background:var(--sun);color:#1d2433}
+header .n{font-size:15px;margin:12px 0 0}h2{font-size:21px;margin:32px 0 8px}p{margin:0 0 12px}a{color:var(--blue)}
+pre{background:#10203a;color:#e8effa;border-radius:10px;padding:14px;margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 18px;min-height:44px;background:var(--blue);color:#fff}
+img.p{width:100%;max-width:300px;height:auto;display:block;border-radius:16px;border:1px solid var(--line)}li{margin-bottom:8px}ul{padding-left:20px}
+code{background:#e0e8f4;border-radius:5px;padding:2px 6px;font-size:.9em;overflow-wrap:anywhere}footer{color:var(--soft);font-size:15px;padding:24px 0 40px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+</style>
+<header><div class="w"><div class="brand"><img src="../logo.png" alt="" width="44" height="44">Tidy Finder</div>
+<h1>What’s on your network?</h1><p>Every Shelf, TidyOS, TidyOS Pro and Tidy OS Professional, plus everything else that’s connected.</p>
+<a class="b" href="http://tidy-finder.local:8465/">Show my devices</a>
+<p class="n">Your phone has to be on your home Wi-Fi, and one of your Pis needs Tidy Finder on it.</p></div></header>
+<main class="w">
+<h2>First time? Set up one Pi</h2><p>Phones don’t let a web page look around a network, so a Raspberry Pi does the looking. Paste this into a terminal on one Pi that stays on:</p>
+<pre id="c">curl -fsSL https://raw.githubusercontent.com/hardwaremack-prog/Tidy-OS-Professional/main/finder/install.sh | sudo bash</pre><button id="k">Copy</button>
+<h2>If the button doesn’t open it</h2><ul><li>Check that your phone is on your home Wi-Fi, not a guest one.</li><li>Make sure that Pi is on.</li><li>Use the number address the Pi printed when you set it up, like <code>http://192.168.1.20:8465</code>.</li></ul>
+<h2>Keep it on your Home Screen</h2><p>Once the list opens, use your browser’s Share or menu button and choose <b>Add to Home Screen</b>. After that it’s one tap.</p>
+<h2>What it looks like</h2><img class="p" src="../shots/finder.jpg" width="780" height="1688" loading="lazy" alt="The list on a phone, with made-up devices">
+<footer>It only looks, and only while the page is open. The list stays on your network. <a href="https://github.com/hardwaremack-prog/Tidy-OS-Professional/tree/main#see-your-devices-on-your-phone">More about it</a></footer></main>
+<script>k.onclick=async()=>{try{await navigator.clipboard.writeText(c.textContent);k.textContent='Copied'}catch(e){getSelection().selectAllChildren(c)}}</script>
+</html>

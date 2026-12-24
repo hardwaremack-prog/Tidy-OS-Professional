@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tidy Finder</title><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Tidy Finder"><meta name="theme-color" content="#0a5fb8">
+<style>
+:root{--blue:#0054a8;--sun:#ffd43b;--ink:#10203a;--soft:#4d5d78;--line:#d5deea;--bg:#edf2fa;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--blue:#8cc4ff;--ink:#e8effa;--soft:#a9b8d0;--line:#2b3c57;--bg:#0c1626;--card:#152338}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.4 system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(#0f6fd2,#003a7a);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 18px}
+.w{max-width:640px;margin:0 auto}.t{display:flex;align-items:center;gap:12px}.t img{width:40px;height:40px}h1{font-size:22px;margin:0;flex:1}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 16px;min-height:44px;background:var(--sun);color:#1d2433}button:disabled{opacity:.6}
+#say{margin:12px 0 0;color:#dbe9fb;font-size:15px;min-height:1.4em}
+main{padding:0 16px}h2{font-size:17px;margin:24px 0 8px}ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+li+li{border-top:1px solid var(--line)}li>a,li>div{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:60px;color:inherit;text-decoration:none}
+.x{flex:1;min-width:0;overflow-wrap:anywhere}b,small{display:block}small{color:var(--soft);font-size:14px}
+i{font-style:normal;font-weight:700;font-size:15px;color:var(--blue);white-space:nowrap}i.q{color:var(--soft);font-weight:600;font-size:14px}.gone{opacity:.55}
+details summary{font-size:17px;font-weight:700;margin:24px 0 8px;min-height:32px;cursor:pointer}.e{padding:16px;color:var(--soft)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+</style></head><body><header><div class="w"><div class="t"><img src="icon.png" alt=""><h1>Tidy Finder</h1><button id="go">Scan again</button></div><p id="say" role="status">Looking…</p></div></header>
+<main class="w"><h2 id="n">Your Tidy systems</h2><ul id="l"></ul>
+<section id="ws" hidden><h2>On their own Wi-Fi</h2><ul id="w"></ul></section>
+<details id="d"><summary id="on">Everything else</summary><ul id="o"></ul></details></main>
+<script>
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const TAG={ok:'Working',likely:'Likely',limited:'Limited',off:'Switched off',gone:'Not answering'};let last='',fails=0,asked=false;
+function row(name,sub,url,tag,cls){const li=el('li',cls),r=el(url?'a':'div'),x=el('span','x');if(url){r.href=url;r.target='_blank';r.rel='noopener noreferrer'}
+ x.append(el('b','',name),el('small','',sub.filter(Boolean).join(' · ')));r.append(x);if(url)r.append(el('i','','Open'));else if(tag)r.append(el('i','q',tag));li.append(r);return li}
+function draw(s){const busy=s.step==='ours'||asked||!s.at;if(s.step)asked=false;$('go').disabled=busy||!!s.step;
+ $('say').textContent=busy?'Looking around your network…':`Checked ${s.nets.join(', ')} at ${new Date(s.at*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})} from ${s.pi}`;
+ const k=JSON.stringify([s.items,s.others,s.wifi,busy,s.step]);if(k===last)return;last=k;
+ const up=s.items.filter(x=>x.state!=='gone').length;$('n').textContent=up?`Your Tidy systems (${up})`:'Your Tidy systems';
+ $('l').replaceChildren(...s.items.map(x=>row(x.name||x.kind,[x.name?x.kind:'',x.ip,x.also&&'also '+x.also.join(', '),x.here&&'the Pi doing the looking',x.state==='likely'?'Likely: '+x.detail:x.detail],x.url,TAG[x.state],x.state==='gone'?'gone':'')));
+ if(!s.items.length)$('l').append(el('li','e',busy?'This takes about ten seconds.':'None answered. Check that they’re switched on and on this same Wi-Fi.'));
+ $('ws').hidden=!s.wifi.length;$('w').replaceChildren(...s.wifi.map(x=>row(x.ssid,[x.kind,'join this Wi-Fi, then open 10.1.1.250'])));
+ $('on').textContent=s.others.length?`Everything else on your network (${s.others.length})`:'Everything else on your network';
+ $('o').replaceChildren(...s.others.map(x=>row(x.phone?'This device':x.name||(x.router?'Your router':x.maker&&!x.maker.startsWith('Hides')?x.maker+' device':'Unnamed device'),[x.phone&&x.name,x.router&&x.name?'your router':'',x.ip,x.maker])));
+ if(!s.others.length)$('o').append(el('li','e',s.step||busy?'Still looking…':'Nothing else answered.'))}
+async function tick(){try{draw(await(await fetch('state')).json());fails=0}catch(e){if(++fails>2)$('say').textContent='Lost touch with the Pi. Check that it’s on and you’re on the same Wi-Fi.'}setTimeout(tick,document.hidden?8000:1500)}
+$('go').onclick=()=>{asked=true;last='';$('go').disabled=true;fetch('scan',{method:'POST',headers:{'X-Finder':'1'}}).catch(()=>{});setTimeout(()=>asked=false,6000)};tick()
+</script></body></html>
