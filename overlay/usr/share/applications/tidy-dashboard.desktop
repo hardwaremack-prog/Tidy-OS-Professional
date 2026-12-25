@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Tidy Dashboard
+Comment=The panel on the right of the desktop. Open it again to bring it in front of your windows
+Exec=/usr/bin/python3 /usr/lib/tidyos/dashboard/tidy_dashboard.py
+Icon=tidyos
+Terminal=false
+Categories=X-Tidy;Utility;

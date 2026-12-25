@@ -1,0 +1,4 @@
+[Desktop Entry]
+Type=Application
+Name=Tidy Dashboard
+Exec=/usr/bin/python3 /usr/lib/tidyos/dashboard/tidy_dashboard.py --start

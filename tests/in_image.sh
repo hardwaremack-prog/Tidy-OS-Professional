@@ -30,6 +30,7 @@ echo "---- after a restart"; /usr/lib/tidyos/cleanup.sh; echo "cleanup $?"; gete
 for p in 8080 8780 8790 8775 8070 8470 8410; do printf "port %s: " $p; curl -s -m 4 -o /dev/null -w '%{http_code}\n' http://127.0.0.1:$p/; done
 systemctl restart tidy-finder; sleep 3; curl -s -m 5 http://127.0.0.1:8465/about; echo; curl -s -m 4 -o /dev/null -w 'Tidy Finder: %{http_code}\n' http://127.0.0.1:8465/; systemctl --failed --no-legend --plain
 shot charles desktop 30
+for s in tidyos pro computer; do shot charles dashboard-$s 34 "sleep 14; /usr/bin/python3 /usr/lib/tidyos/dashboard/tidy_dashboard.py --style $s & sleep 5; pgrep -f tidy_dashboard.py >/dev/null && touch /tmp/dash-$s"; [ -e /tmp/dash-$s ] && echo "Dashboard $s: ok"; done; rm -f /home/charles/.config/tidyos/dashboard.json
 shot charles menu 34 'sleep 22; wfpanelctl smenu menu'
 shot charles tidyos-pro 70 'sleep 12; /usr/lib/tidyos/tidyos-pro-open.sh'
 curl -s -m 4 -o /dev/null -w 'TidyOS Pro: %{http_code}\n' http://127.0.0.1:8480/; tail -5 /home/charles/.cache/tidyos-pro.log

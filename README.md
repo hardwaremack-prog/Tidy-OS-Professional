@@ -84,6 +84,34 @@ curl -fsSL https://raw.githubusercontent.com/hardwaremack-prog/Tidy-OS-Professio
 - It sees the network the Pi is on. Guest Wi-Fi and some mesh routers keep devices apart.
 - To take it off, run the same line ending in `sudo bash -s remove`.
 
+## The dashboard
+
+![The three dashboards, with made-up numbers](docs/dashboard.jpg)
+
+The right side of the desktop shows a dashboard, like on the ESP32 boards. Pick one from the drop-down at its top, or press **⇄** for the next one. It remembers your choice.
+
+| | |
+|---|---|
+| **TidyOS** | Clock, music buttons, weather with a 4-day graph, world times, daily affirmation, news, stocks, System Info and the day-and-night map |
+| **TidyOS Pro** | Clock, weather, wind, humidity, storms, tropo ducting, sun and HF bands, Kp, weather alerts, stocks, news and the map |
+| **Computer Professional** | Processor and each core, temperature, memory, storage, network speed and ping, busiest programs, and what's running (click The Shelf, Tidy Finder or TidyOS Pro to open it) |
+
+- It stays under your windows. To bring it in front, open **Tidy Dashboard** from the **Tidy** menu; do it again to put it back.
+- **✕** closes it for good. Opening it from the menu brings it back.
+- **Drop files** on it and they're copied to the **Incoming** folder in your home folder.
+- **Music** plays the songs and MIDI files in your **Music** folder, shuffled. **N** is the next song.
+- Click **NEWS** or **STOCKS** to turn which way they move. Point at the temperature graph to read it.
+- Weather needs your rough location, so it's looked up from your internet address, the same way the boards do it. Computer Professional only sends a ping to check the internet.
+- The Pro one can't show 900 MHz readings, because the Pi has no such radio. It says whether a USB radio board is plugged in.
+
+Cards made after version 1.2.3 have it already. On a Pi you already have, run this once:
+
+```
+curl -fsSL https://raw.githubusercontent.com/hardwaremack-prog/Tidy-OS-Professional/main/dashboard/install.sh | sudo bash
+```
+
+Run it again to update. To take it off, end the line with `sudo bash -s remove`.
+
 ## TidyOS Pro on a Pi
 
 ![TidyOS Pro in a window](docs/tidyos-pro.png)
@@ -132,9 +160,10 @@ It has run on **one real Pi so far**, from the 5 / 500 family. Every build goes 
 | Setting up from a phone | Simulated Wi-Fi: joined the Pi's network, Setup opened, home Wi-Fi saved, refused without the code |
 | Ctrl+Alt+B during Setup | Real key presses with a pretend Bluetooth mouse |
 | Tidy Finder | Not on the card yet: a pretend network with real copies of The Shelf, and stand-ins for the boards showing their real pages |
+| Tidy Dashboard | Not on the card yet: the same window system on a PC, with a real pointer and sample weather, news and prices |
 | Copying to another drive | Copied to a pretend drive and compared, but not started from it |
 
-**Not tested:** a real Pi 4 or 400; starting from NVMe or USB; growing to fill the card; overclocking; real Wi-Fi and Bluetooth, including a real phone; the install link in Imager itself; sound; a real OLED; Tidy Finder on a real network or phone. PiPortal and Pironman Pilot weren't installed in the tests.
+**Not tested:** a real Pi 4 or 400; starting from NVMe or USB; growing to fill the card; overclocking; real Wi-Fi and Bluetooth, including a real phone; the install link in Imager itself; sound; a real OLED; Tidy Finder on a real network or phone; Tidy Dashboard on a real Pi or with the live weather and news services. PiPortal and Pironman Pilot weren't installed in the tests.
 
 ## Building it
 
