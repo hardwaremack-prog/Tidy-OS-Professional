@@ -84,6 +84,10 @@ curl -fsSL https://raw.githubusercontent.com/hardwaremack-prog/Tidy-OS-Professio
 - It sees the network the Pi is on. Guest Wi-Fi and some mesh routers keep devices apart.
 - To take it off, run the same line ending in `sudo bash -s remove`.
 
+## OpenArena
+
+OpenArena is about 420 MB, which made the card too big for GitHub, so it isn't on it. Once the Pi is on the internet, open the **Games** folder on the desktop and click **Install OpenArena**. It asks for your password, downloads the game, and puts the real OpenArena icon there instead. It's also in the menu under Games, and in the Installer Portal.
+
 ## The dashboard
 
 ![The three dashboards, with made-up numbers](docs/dashboard.jpg)

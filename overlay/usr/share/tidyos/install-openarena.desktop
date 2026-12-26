@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Install OpenArena
+Comment=Get OpenArena, a free arena shooter (about 420 MB, needs the internet)
+Exec=/usr/lib/tidyos/openarena-get.sh
+Icon=/usr/share/tidyos/portal/icons/openarena.png
+Terminal=true
+Categories=Game;

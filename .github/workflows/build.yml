@@ -27,7 +27,7 @@ jobs:
         run: set -o pipefail; bash build/build.sh 2>&1 | tee build.log
       - name: Test it
         run: |
-          set -o pipefail; bash tests/image_test.sh 2>&1 | tee test.log; grep -q 'CLONE ok' test.log && grep -q 'failed: 0$' test.log && grep -q 'TidyOS Pro: 200' test.log && grep -q 'setup user is gone' test.log && [ "$(grep -c '^Dashboard .*: ok' test.log)" = 3 ] && test -s shots/setup-welcome.png
+          set -o pipefail; bash tests/image_test.sh 2>&1 | tee test.log; grep -q 'CLONE ok' test.log && grep -q 'failed: 0$' test.log && grep -q 'TidyOS Pro: 200' test.log && grep -q 'setup user is gone' test.log && [ "$(grep -c '^Dashboard .*: ok' test.log)" = 3 ] && grep -q '^OpenArena button: ok' test.log && test -s shots/setup-welcome.png
       - name: Boot it
         continue-on-error: true
         timeout-minutes: 30
@@ -35,6 +35,9 @@ jobs:
       - name: Pack it
         run: |
           f="Tidy-OS-Professional-$VERSION.img.xz"; xz -T0 -6 -c work/tidy.img > "out/$f"
+          max=2147483647; ok() { [ "$(stat -c %s "out/$f")" -le $max ]; }      # GitHub takes nothing bigger in a release
+          ok || { echo "over 2 GB, packing it tighter"; xz -T0 -9 -c work/tidy.img > "out/$f"; }
+          ok || echo "::error::The card image is $(stat -c %s "out/$f") bytes. GitHub's limit for a release is $max, so something has to come off the card."
           python3 tools/make_list.py "$VERSION" work/tidy.img "out/$f" /tmp/tidyos.json; rm work/tidy.img
           python3 tools/changes.py notes work/portal site/apps.json work/apps.json "$VERSION" | tee /tmp/release.md; cp work/apps.json /tmp/apps.json
           (cd out; sha256sum "$f" > "$f.sha256"; ls -l | tee ../size.log)

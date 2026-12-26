@@ -26,6 +26,7 @@ python3 /opt/test/drive_setup.py
 echo "---- what it left behind"
 id charles; getent shadow charles | cut -c1-12; ls /etc/sudoers.d; cat /etc/timezone /etc/hostname; grep LAYOUT /etc/default/keyboard; grep autologin-user= /etc/lightdm/lightdm.conf; cat /etc/systemd/system/getty@tty1.service.d/autologin.conf
 find /home/charles/Desktop -maxdepth 1 | sort; ls "/home/charles/Desktop/Pi Tools" /home/charles/Desktop/Apps | tr '\n' ';'; find /home/charles ! -user charles | head; ls /opt
+G="/home/charles/Desktop/Games/Install OpenArena.desktop"; [ ! -e /usr/games/openarena ] && [ -x "$G" ] && [ -e /home/charles/.local/share/applications/tidy-get-openarena.desktop ] && [ -e "$(grep ^Icon= "$G" | cut -d= -f2)" ] && runuser -u charles -- env HOME=/home/charles "$(grep ^Exec= "$G" | cut -d= -f2)" </dev/null | grep -q "No internet yet" && [ -x "$G" ] && echo "OpenArena button: ok"
 echo "---- after a restart"; /usr/lib/tidyos/cleanup.sh; echo "cleanup $?"; getent passwd $W || echo "setup user is gone"; ls /etc/sudoers.d; systemctl is-enabled tidy-cleanup userconfig
 for p in 8080 8780 8790 8775 8070 8470 8410; do printf "port %s: " $p; curl -s -m 4 -o /dev/null -w '%{http_code}\n' http://127.0.0.1:$p/; done
 systemctl restart tidy-finder; sleep 3; curl -s -m 5 http://127.0.0.1:8465/about; echo; curl -s -m 4 -o /dev/null -w 'Tidy Finder: %{http_code}\n' http://127.0.0.1:8465/; systemctl --failed --no-legend --plain

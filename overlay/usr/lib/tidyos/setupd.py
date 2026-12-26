@@ -13,6 +13,7 @@ import portal  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import phone  # noqa: E402
 INCLUDED = ["the-shelf", "tidy-oled", "tidy-suite"]
+LATER = {"openarena"}                    # too big for the card: an icon in Games installs it once there is internet
 TOKEN, JOB = secrets.token_urlsafe(18), None
 USER_RE, HOST_RE = re.compile(r"[a-z][a-z0-9_-]{0,30}\Z"), re.compile(r"[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\Z")
 
@@ -56,7 +57,7 @@ def layouts():
 
 def state():
     c = portal.catalog(); have = portal.bundled(); b = portal.board()
-    items = [i for i in c["items"] if i["kind"] == "link" or i["repo"] in have]
+    items = [i for i in c["items"] if (i["kind"] == "link" or i["repo"] in have) and i["id"] not in LATER]
     return {"board": b, "catalog": {"owner": c["owner"], "categories": c["categories"], "items": items}, "installed": {}, "profile": None,
             "tidy": True, "demo": False, "job": bool(JOB), "taskmgr": "", "included": [i for i in INCLUDED if i in c["by"]],
             "setup": {"keyboard": phone.inputs()[0], "zones": zones(), "layouts": layouts(), "size": shutil.disk_usage("/").total // 10**9, "online": online(),
@@ -227,6 +228,10 @@ def install(job, plan):
         src, desk = Path("/usr/share/applications/tidyos-pro.desktop"), Path(f"/home/{u}/Desktop/Apps")
         if src.exists():
             desk.mkdir(parents=True, exist_ok=True); shutil.copy(src, desk / "TidyOS Pro.desktop"); (desk / "TidyOS Pro.desktop").chmod(0o755)
+        src = SHARE / "install-openarena.desktop"
+        if src.exists():
+            for f in (Path(f"/home/{u}/Desktop/Games/Install OpenArena.desktop"), Path(f"/home/{u}/.local/share/applications/tidy-get-openarena.desktop")):
+                f.parent.mkdir(parents=True, exist_ok=True); shutil.copy(src, f); f.chmod(0o755)
         portal.sh(j, ["chown", "-R", f"{u}:{u}", f"/home/{u}"])
         subprocess.run(["sync"])
     job.step("region", "Language, time and keyboard", region)

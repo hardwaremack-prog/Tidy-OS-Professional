@@ -7,7 +7,7 @@ changes.py packages PORTAL_DIR        prints every Debian package the apps need"
 import concurrent.futures, json, os, pathlib, re, subprocess, sys, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GIT = "https://github.com/hardwaremack-prog/"
-ONLINE = {"pip", "halo-studio", "cutwise"}
+ONLINE = {"pip", "halo-studio", "cutwise", "openarena"}      # not on the card (OpenArena has an "Install OpenArena" icon instead)
 
 
 def run(*a): return subprocess.run(a, capture_output=True, text=True, check=True, cwd=ROOT).stdout
@@ -66,7 +66,7 @@ def notes(portal, old, new, version):
     old, new, n = load(old), load(new), names(portal); ch = differ(old["apps"], new["apps"])
     upd = sorted({x for r in ch if r in old["apps"] for x in n.get(r, [])}); add = sorted({x for r in ch if r not in old["apps"] for x in n.get(r, [])})
     items = {i["id"]: i["name"] for i in catalog(portal)["items"]}; was = set(old.get("items", []))
-    if was: add = sorted(set(add) | {items[i] for i in items if i not in was and items[i] not in upd})
+    if was: add = sorted(set(add) | {items[i] for i in items if i not in was and i not in ONLINE and items[i] not in upd})
     ls = []
     if add: ls.append("- **New on the card:** " + ", ".join(add) + ".")
     if upd: ls.append("- **Newer versions:** " + ", ".join(upd) + ".")
