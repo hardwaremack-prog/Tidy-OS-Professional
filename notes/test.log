@@ -1,0 +1,386 @@
+rootfs: 180650/443520 files (0.1% non-contiguous), 1398571/1788655 blocks
+
+---- copy to another drive
+Erasing /dev/loop1
+Formatting
+mkfs.fat: Warning: lowercase labels might not work properly on some systems
+Copying Tidy OS (5535 MB)
+
+Making it start from there
+Done. Tidy OS is on /dev/loop1.
+CLONE ok
+proc            /proc           proc    defaults          0       0
+PARTUUID=a3d978a4-01  /boot/firmware  vfat    defaults          0       2
+PARTUUID=a3d978a4-02  /               ext4    defaults,noatime  0       1
+console=serial0,115200 console=tty1 root=PARTUUID=a3d978a4-02 rootfstype=ext4 fsck.repair=yes rootwait splash plymouth.ignore-serial-consoles loglevel=5 logo.nologo
+/dev/loop1p1: LABEL_FATBOOT="bootfs" LABEL="bootfs" UUID="F324-9E2D" BLOCK_SIZE="512" TYPE="vfat" PARTUUID="a3d978a4-01"
+/dev/loop1p2: LABEL="rootfs" UUID="f5b96f63-14e6-4607-a852-4517b4bcea89" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="a3d978a4-02"
+differences after copying:
+---- first start, offline
+systemd: degraded
+rpi-eeprom-update.service   loaded failed failed Check for Raspberry Pi EEPROM updates
+systemd-growfs-root.service loaded failed failed Grow Root File System
+systemd-remount-fs.service  loaded failed failed Remount Root and Kernel File Systems
+Tidy OS Professional 1.2.3
+/dev/loop0p2     11G  5.2G  4.9G  52% /
+[global]
+extra-index-url = https://www.piwheels.org/simple
+find-links = /usr/share/tidyos/wheels
+
+Chromium 156.0.8078.159 built on Debian GNU/Linux 13 (trixie)
+---- how Raspberry Pi OS ends its own setup
+#!/bin/bash
+
+INIT="$(ps --no-headers -o comm 1)"
+
+if [ "$(id -u)" != "0" ]; then
+    echo "Please run with 'sudo': sudo cancel-rename USER" >&2
+    exit 1
+fi
+
+if [ "$(raspi-config nonint get_boot_cli)" -ne 0 ]; then
+    if [ "$1" = "root" ] || ! getent passwd "$1" >/dev/null; then
+        echo "Please specify default user: sudo cancel-rename USER" >&2
+        exit 1
+    fi
+    IMG_VER="$(grep -s -m1 -o '[[:digit:]]\{4\}-[[:digit:]]\{2\}-[[:digit:]]\{2\}' /etc/rpi-issue)"
+    if [ -f /var/lib/userconf-pi/autologin ] || [ "$IMG_VER" == "2022-04-04" ]; then
+        SUDO_USER="$1" raspi-config nonint do_boot_behaviour B4
+    else
+        SUDO_USER="$1" raspi-config nonint do_boot_behaviour B3
+    fi
+
+    # remove the autostart for the wizard
+    rm -f /etc/xdg/autostart/piwiz.desktop
+
+    # set up a self-deleting service to delete the wizard user
+    cat <<- 'EOF' > /etc/systemd/system/del-wizard.service
+	[Unit]
+	Description=Delete rpi-first-boot-wizard user
+	After=multi-user.target
+	StartLimitIntervalSec=0
+
+	[Service]
+	Type=oneshot
+	RemainAfterExit=no
+	ExecStartPre=/usr/bin/sleep 30
+	ExecStart=/usr/sbin/userdel -r rpi-first-boot-wizard
+	ExecStartPost=/usr/bin/rm -f /etc/sudoers.d/010_wiz-nopasswd
+	ExecStartPost=/usr/bin/systemctl disable del-wizard.service
+	ExecStartPost=/usr/bin/rm -f /etc/systemd/system/del-wizard.service
+	ExecStartPost=/usr/bin/systemctl daemon-reload
+	SuccessExitStatus=6
+	Restart=on-failure
+	RestartSec=30
+
+	[Install]
+	WantedBy=multi-user.target
+	EOF
+    systemctl enable --now --no-block del-wizard.service
+else
+    if [ -f /var/lib/userconf-pi/autologin ]; then
+        SUDO_USER="$1" raspi-config nonint do_boot_behaviour B2
+    else
+        SUDO_USER="$1" raspi-config nonint do_boot_behaviour B1
+    fi
+fi
+
+if [ -d /var/lib/userconf-pi ]; then
+    rm -f /var/lib/userconf-pi/autologin
+    rmdir --ignore-fail-on-non-empty /var/lib/userconf-pi
+fi
+rm -f /etc/ssh/sshd_config.d/rename_user.conf
+
+systemctl --quiet disable userconfig
+systemctl --quiet enable getty@tty1
+
+if [ "$INIT" = "systemd" ]; then
+    if systemctl --quiet is-active ssh; then
+        systemctl --quiet reload ssh
+    fi
+    systemctl --quiet --no-block start getty@tty1
+fi
+#!/bin/sh -e
+
+if ! FWLOC=$(/usr/lib/raspberrypi-sys-mods/get_fw_loc 2> /dev/null); then
+    FWLOC=/boot
+fi
+
+validate_user() {
+    RET=0
+    MSG="Entered username is invalid:"
+    if [ -z "$NEW_USER" ] || [ ${#NEW_USER} -gt 32 ]; then
+        MSG="$MSG\nLength be between 1 and 32 characters."
+        RET=1
+    fi
+    if ! echo "$NEW_USER" | grep -q '^[a-z]\{1\}[a-z0-9\-]*$'; then
+        MSG="$MSG\nMust only contain lower-case letters, digits and hyphens, and must start with a letter."
+        RET=1
+    fi
+    if [ "$NEW_USER" = "root" ] ; then
+        MSG="$MSG\nCannot be root."
+/usr/bin/lwrespawn /usr/bin/pcmanfm-pi &
+/usr/bin/lwrespawn /usr/bin/wf-panel-pi &
+/usr/bin/kanshi &
+/usr/bin/lxsession-xdg-autostart
+## setup-welcome
+dbus-daemon[593]: [session uid=109 pid=593 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'
+
+** (wf-panel-pi:628): WARNING **: 01:59:19.058: init context: err:6 Connection refused
+
+Failed to connect to user scope bus via local transport: No such file or directory
+[833:833:1226/015919.139274:ERROR:ui/ozone/platform/wayland/common/drm_render_node_path_finder.cc:40] drmGetDevices2() has not found any devices: No such file or directory (2)
+[886:886:1226/015919.337202:ERROR:ui/ozone/platform/wayland/common/drm_render_node_path_finder.cc:40] drmGetDevices2() has not found any devices: No such file or directory (2)
+[833:833:1226/015919.497619:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: org.freedesktop.D
+root         613  0.0  0.0  20804  7016 ?        S    01:59   0:00 sudo -n /usr/bin/python3 /usr/lib/tidyos/setupd.py
+root         658  0.1  0.1 258808 26944 ?        Sl   01:59   0:00 /usr/bin/python3 /usr/lib/tidyos/setupd.py
+rpi-fir+     833  0.9  1.4 55236720 243704 ?     Sl   01:59   0:00 /usr/lib/chromium/chromium --force-renderer-accessibility --enable-remote-extension
+rpi-fir+     851  0.0  0.0 54541768 5856 ?       Sl   01:59   0:00 /usr/lib/chromium/chrome_crashpad_handler --monitor-self --monitor-self-annotation=
+rpi-fir+     853  0.0  0.0 54533416 5808 ?       S    01:59   0:00 /usr/lib/chromium/chrome_crashpad_handler --no-periodic-tasks --monitor-self-annota
+phone parts ok
+/usr/sbin/dnsmasq
+/usr/bin/nmcli
+112 apps on the card; 313 zones; 99 keyboards; drives: [{'dev': '/dev/sda', 'kind': 'Drive', 'model': 'Virtual Disk', 'gb': 161.1, 'has': []}]
+refused: That user name is used by the system. Pick another.
+refused: The user name needs small letters and numbers, starting with a letter.
+refused: The password needs at least 4 characters.
+refused: The computer name can use letters, numbers and dashes.
+refused: Pick a time zone.
+good: {'ok': True}
+clone of a made-up drive: {'HTTP': 400, 'error': "That drive isn't there any more."}
+{'ok': True}
+ok    Language, time and keyboard 
+ok    Your account 
+ok    RPi Task Manager 
+ok    Turn on SSH 
+ok    Automatic security updates 
+ok    Open icons with one double-click 
+ok    The Shelf 
+ok    Tidy OLED 
+ok    Tidy Suite 
+ok    Sim Fish 
+ok    Neon Runner 
+ok    StuntCopter 
+ok    Missile Command 
+ok    Frogger 
+ok    Airborne! 
+ok    Sammy the Snake 3D 
+ok    MP Battle Arena 
+ok    Luanti (free block game) 
+ok    Unreal Tournament 
+ok    Dead Mall Arena LAN 
+ok    Station Blackout 
+ok    Fernlight Hollow 
+ok    Fernlight Frostfall 
+ok    Frostfall Cabins 
+ok    Ember Valley 
+ok    Dusk Glider 
+ok    Blockscape 
+ok    Realmshold 
+ok    Blueprint City 
+ok    Brainrot Heist 
+ok    Deep Drill 
+ok    Checkers 3D 
+ok    MacBandit 
+ok    Akkanoid 
+ok    Block Boy 
+ok    Space Invaders 
+ok    Choplifter 
+ok    Paper Route 
+ok    Wolf3D 
+ok    Number Munchers 
+ok    The Trail, 1847 
+ok    HAL 9000 
+ok    Winamp 
+ok    Liked Songs MIDI Jukebox 
+ok    The Recital 
+ok    TI-84 Calculator 
+ok    Circuit Lab 
+ok    Engine Dyno 3D 
+ok    Subwoofer Dyno 
+ok    MacBASIC 
+ok    System 6 
+ok    PC/AT 286 
+ok    Real DOS 
+ok    CRT Linux 
+ok    CRT PowerShell 
+ok    Matrix Rain 
+ok    Raspberry Pi Museum 
+ok    68K Mac Museum 
+ok    Ham Radio Museum 
+ok    Keeper Cars 
+ok    Last Pantry 
+ok    Skid Scout 
+ok    What Can You Do with AI? 
+ok    Latch 
+ok    World Internet Health 
+ok    Weather Monitor 
+ok    Network Monitor 
+ok    Drift Backup 
+ok    AFS Dispatch 
+ok    The Shelf Tour 
+ok    Spindle 
+ok    MeshTap 
+ok    MeshMule 
+ok    LoFT8 
+ok    LoPSK 
+ok    IR Pilot 
+ok    Claude Pulse 
+ok    Tidy (spreadsheets) 
+ok    Neat (documents) 
+ok    Spruce (slides) 
+ok    Tessera Office 
+ok    PiSnip 
+ok    NVMe Rescue 
+ok    NVMe Real World Validator 
+ok    Clock Settings 
+ok    Tidy Files 
+ok    Launch Fixer 
+ok    PiStartup 
+ok    Lag Meter 
+ok    PiDirStat 
+ok    SD Card Validator 
+ok    Overdrive 
+ok    VNC Turbo 
+ok    WiFi Share 
+ok    PiDroid Setup 
+ok    Server Room 
+ok    NetPulse 
+ok    NetSentry 
+ok    PiMesh 
+ok    PodDeck 
+ok    Blueprint Wiki 
+ok    RAID Forge 
+ok    PON Lab (simulation) 
+ok    PON Fleet 
+ok    TidyOS for ESP32 
+ok    Desktop folders and icons 
+ok    Finishing touches 
+took 96 s; failed: 0
+---- what it left behind
+uid=1000(charles) gid=1000(charles) groups=1000(charles),4(adm),20(dialout),24(cdrom),27(sudo),29(audio),44(video),46(plugdev),60(games),100(users),999(systemd-journal),996(input),992(render),102(netdev),103(bluetooth),989(spi),988(i2c),986(gpio),108(lpadmin)
+charles:$6$.
+010_at-export
+010_dpkg-threads
+010_global-tty
+010_proxy
+010_wiz-nopasswd
+README
+rpi500-taskmgr
+tidy-oled
+America/Detroit
+tidy-pi
+XKBLAYOUT="us"
+autologin-user=charles
+[Service]
+ExecStart=
+ExecStart=-/sbin/agetty --autologin charles --noclear %I $TERM
+/home/charles/Desktop
+/home/charles/Desktop/Apps
+/home/charles/Desktop/Games
+/home/charles/Desktop/Maker
+/home/charles/Desktop/Office
+/home/charles/Desktop/Pi Installer Portal.desktop
+/home/charles/Desktop/Pi Tools
+/home/charles/Desktop/Server
+/home/charles/Desktop/Tidy OLED
+/home/charles/Desktop/Update All.desktop
+/home/charles/Desktop/Apps:;68K Mac Museum.desktop;AFS Dispatch.desktop;Circuit Lab.desktop;Claude Pulse.desktop;CRT Linux.desktop;CRT PowerShell.desktop;Drift Backup.desktop;Engine Dyno 3D.desktop;HAL 9000.desktop;Ham Radio Museum.desktop;IR Pilot.desktop;Keeper Cars.desktop;Last Pantry.desktop;Latch.desktop;Liked Songs MIDI Jukebox.desktop;LoFT8.desktop;LoPSK.desktop;MacBASIC.desktop;Matrix Rain.desktop;MeshMule.desktop;MeshTap.desktop;Network Monitor.desktop;PCAT 286.desktop;Raspberry Pi Museum.desktop;Real DOS.desktop;Skid Scout.desktop;Spindle.desktop;Subwoofer Dyno.desktop;System 6.desktop;The Recital.desktop;The Shelf Tour.desktop;TI-84 Calculator.desktop;TidyOS Pro.desktop;Weather Monitor.desktop;What Can You Do with AI.desktop;Winamp.desktop;World Internet Health.desktop;;/home/charles/Desktop/Pi Tools:;Clock Settings.desktop;Lag Meter.desktop;Launch Fixer.desktop;NVMe Real World Validator.desktop;NVMe Rescue.desktop;Overdrive.desktop;PiDirStat.desktop;PiDroid Setup.desktop;PiSnip.desktop;PiStartup.desktop;SD Card Validator.desktop;Task Manager.desktop;Tidy Files.desktop;tidy-oled-apps.desktop;Tidy OLED.desktop;VNC Turbo.desktop;WiFi Share.desktop;dt
+nvme-rescue
+pimesh
+raidforge
+rpi500-taskmgr
+test
+tidy-oled
+WidevineCdm
+OpenArena button: ok
+---- after a restart
+cleanup 0
+setup user is gone
+010_at-export
+010_dpkg-threads
+010_global-tty
+010_proxy
+README
+rpi500-taskmgr
+tidy-oled
+disabled
+disabled
+port 8080: 200
+port 8780: 200
+port 8790: 200
+port 8775: 200
+port 8070: 200
+port 8470: 200
+port 8410: 200
+{"app": "tidy-finder", "name": "tidy-pi", "professional": "1.2.3", "pro": false}
+Tidy Finder: 200
+rpi-eeprom-update.service   loaded failed failed Check for Raspberry Pi EEPROM updates
+rpi500-clock.service        loaded failed failed RPi500+ Task Manager: keep the date and time right
+systemd-growfs-root.service loaded failed failed Grow Root File System
+systemd-remount-fs.service  loaded failed failed Remount Root and Kernel File Systems
+userconfig.service          loaded failed failed User configuration dialog
+## desktop
+Gdk-Message: 21:02:32.056: Lost connection to Wayland compositor.
+A connection to the bus can't be made
+A connection to the bus can't be made
+X connection to :0 broken (explicit kill or server shutdown).
+X connection to :0 broken (explicit kill or server shutdown).
+## dashboard-tidyos
+X connection to :0 broken (explicit kill or server shutdown).
+Gdk-Message: 21:03:09.186: Error flushing display: Broken pipe
+A connection to the bus can't be made
+A connection to the bus can't be made
+Gdk-Message: 21:03:09.247: Error flushing display: Broken pipe
+Dashboard tidyos: ok
+## dashboard-pro
+Gdk-Message: 21:03:46.315: Lost connection to Wayland compositor.
+X connection to :0 broken (explicit kill or server shutdown).
+X connection to :0 broken (explicit kill or server shutdown).
+A connection to the bus can't be made
+A connection to the bus can't be made
+Dashboard pro: ok
+## dashboard-computer
+X connection to :0 broken (explicit kill or server shutdown).
+X connection to :0 broken (explicit kill or server shutdown).
+Gdk-Message: 21:04:23.449: Error flushing display: Broken pipe
+A connection to the bus can't be made
+A connection to the bus can't be made
+Dashboard computer: ok
+## menu
+Gdk-Message: 21:05:00.560: Error reading events from display: Broken pipe
+X connection to :0 broken (explicit kill or server shutdown).
+X connection to :0 broken (explicit kill or server shutdown).
+A connection to the bus can't be made
+A connection to the bus can't be made
+## tidyos-pro
+A connection to the bus can't be made
+[1225/210613.699725:ERROR:third_party/crashpad/crashpad/snapshot/elf/elf_dynamic_array_reader.h:64] tag not found
+[1225/210613.702374:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq: No such file or directory (2)
+[1225/210613.702394:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq: No such file or directory (2)
+Gdk-Message: 21:06:13.751: Error flushing display: Broken pipe
+TidyOS Pro: 200
+[TidyOS] network name: http://tidyos-f36865.local  (127.0.0.1)
+[TidyOS] browser connected
+[TidyOS] still running: up 34s, free RAM 1953125K (biggest 1953125K), chip RAM 1953125K (lowest 1953125K), on home Wi-Fi, hotspot devices 0, browser on
+[TidyOS] browser connection closed, free RAM 1953125K
+[TidyOS] browser left
+## portal
+XIO:  fatal IO error 104 (Connection reset by peer) on X server ":0"
+      after 37156 requests (37155 known processed) with 0 events remaining.
+A connection to the bus can't be made
+A connection to the bus can't be made
+Gdk-Message: 21:07:01.865: Error flushing display: Broken pipe
+1-  ==> RPi Task Manager
+2-     Installing RPi500+ Task Manager for user: charles
+3-     ==> Checking the Pi's date and time (a wrong date makes downloads fail)
+4-     Checking the Pi's date and time…
+5-        (couldn't reach a web server to check the clock)
+6-     Couldn't reach the internet to check the time. Connect to a network with internet and try again.
+7:        ! Couldn't check the clock (no internet?) — continuing
+in_image: 0
+[[0;32m  OK  [0m] Reached target [0;1;39mpoweroff.target[0m - System Power Off.
+Sending SIGTERM to remaining processes...
+Sending SIGKILL to remaining processes...
+All filesystems, swaps, loop devices, MD devices and DM devices detached.
+Powering off.
